@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Advisor Lead System Demo</title>
+<style>
+  button,[role="button"]{min-height:2.75rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#ffffff; --surface:#ffffff; --soft:#f5f2ff; --line:#e6e1f5;
+    --ink:#191423; --muted:#6b647f; --purple:#6d28d9; --purple-dark:#4c1d95;
+    --green:#177245; --green-soft:#e6f4ec; --red:#b3261e; --red-soft:#fdecea;
+    --amber:#8a5a00; --amber-soft:#fff4d6; --blue:#1877f2;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#131022;--surface:#1e1936;--soft:#28204a;--line:#383058;--ink:#f4f1ff;--muted:#b8b0d6;--purple:#a78bfa;--purple-dark:#c4b5fd;--green:#5fce96;--green-soft:#173527;--red:#ff9d97;--red-soft:#3d1a17;--amber:#f2c14e;--amber-soft:#3a2f10}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  p{margin:0}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .label{text-align:center;font-size:.85rem;font-weight:600;color:var(--muted);padding:14px 16px 0}
+  /* Hero */
+  .hero{padding:48px 0 36px;text-align:center}
+  .hero h1{font-size:2.6rem;max-width:12em;margin:0 auto}
+  @media(min-width:700px){.hero h1{font-size:3.6rem}}
+  .hero p{margin:18px auto 0;font-size:1.2rem;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid transparent;padding:14px 28px;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:52px;background:var(--purple);color:#fff;transition:opacity .15s, transform .1s}
+  .btn:active{transform:scale(.98)}
+  .btn:hover{opacity:.92}
+  @media(prefers-color-scheme:dark){.btn{color:#17122b}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple);opacity:1}
+  .hero .btn{margin-top:28px}
+  /* Steps row */
+  .steps-row{padding:10px 0 44px}
+  .steps{display:flex;flex-direction:column;gap:6px;align-items:center;list-style:none;margin:0;padding:24px 16px;background:var(--soft);border-radius:20px}
+  @media(min-width:760px){.steps{flex-direction:row;justify-content:space-between;padding:28px 24px}}
+  .steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;flex:1}
+  .steps .n{font-size:2rem;font-weight:800;color:var(--purple);line-height:1}
+  .steps .t{font-size:1rem;font-weight:700;line-height:1.2}
+  .arrow{font-size:1.4rem;color:var(--muted);transform:rotate(90deg);line-height:1}
+  @media(min-width:760px){.arrow{transform:none}}
+  /* Demo */
+  .demo{padding:16px 0 48px}
+  .demo h2{font-size:2rem;text-align:center;margin-bottom:8px}
+  .status{max-width:560px;margin:0 auto 28px;text-align:center;font-size:1.1rem;font-weight:600;color:var(--purple);background:var(--soft);border-radius:12px;padding:14px 18px;min-height:56px}
+  @media(prefers-color-scheme:dark){.status{color:#ddd3ff}}
+  .personalise{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto 24px}
+  @media(min-width:640px){.personalise{grid-template-columns:1fr 1fr}}
+  label.field{display:block}
+  label.field span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--muted)}
+  input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-size:1rem;min-height:50px;font-family:inherit}
+  input:focus{outline:3px solid var(--soft);border-color:var(--purple)}
+  .grid{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+  /* Ad card */
+  .ad{border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+  .ad-top{display:flex;gap:12px;align-items:center;padding:18px 18px 8px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;flex:0 0 auto}
+  @media(prefers-color-scheme:dark){.avatar{color:#17122b}}
+  .who{font-weight:800}
+  .meta{font-size:.85rem;color:var(--muted)}
+  .ad-copy{padding:6px 18px 16px;font-size:1rem}
+  .cover{background:var(--purple);color:#fff;text-align:center;padding:32px 20px}
+  @media(prefers-color-scheme:dark){.cover{background:#2c2350}}
+  .cover .free{display:inline-block;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:4px 14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .cover .title{font-size:1.6rem;font-weight:800;line-height:1.2}
+  .cover .by{margin-top:8px;opacity:.9;font-size:.95rem}
+  .form{padding:20px 18px}
+  .form h3{font-size:1.15rem;margin-bottom:14px}
+  .form .stack{display:grid;gap:12px}
+  .btn-fb{background:var(--blue);color:#fff;width:100%}
+  @media(prefers-color-scheme:dark){.btn-fb{color:#fff}}
+  .dup{display:none;margin-top:14px;background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:12px 14px;font-weight:700;font-size:.95rem}
+  .dup.show{display:block}
+  /* Panels */
+  .stack-col{display:grid;gap:20px}
+  .panel{border:1.5px solid var(--line);border-radius:20px;padding:20px}
+  .panel h3{font-size:1.15rem;margin-bottom:14px}
+  .day{font-size:1.1rem;font-weight:800;margin-bottom:14px}
+  .day b{color:var(--purple)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .btn-small{padding:10px 18px;font-size:.98rem;min-height:48px}
+  .btn-green{background:var(--green);color:#fff}
+  @media(prefers-color-scheme:dark){.btn-green{color:#0d2016}}
+  .btn-red{background:transparent;color:var(--red);border-color:var(--red)}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  /* Sheet */
+  .sheet-wrap{overflow:hidden;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{background:#188038;color:#fff;text-align:left;padding:10px 12px}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;word-break:break-word}
+  .status-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;background:var(--soft);color:var(--purple)}
+  .status-pill.Replied,.status-pill.Booked{background:var(--green-soft);color:var(--green)}
+  .status-pill.Unsubscribed{background:var(--red-soft);color:var(--red)}
+  .empty{padding:18px;text-align:center;color:var(--muted)}
+  @media(max-width:640px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{padding:8px 0;border-top:1px solid var(--line)} tr:first-child{border-top:none}
+    td{border-top:none;padding:5px 14px}
+    td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  }
+  /* Emails */
+  .email{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .email:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--soft);color:var(--purple);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+  .subj{font-weight:800;margin-bottom:4px}
+  .to{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+  .body{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+  .reset-row{text-align:center;margin-top:28px}
+  /* How to try it */
+  .howto{max-width:640px;margin:0 auto 24px;text-align:left;background:var(--soft);border-radius:16px;padding:20px 22px}
+  .howto h3{font-size:1.1rem;margin-bottom:12px}
+  .howto ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:1rem}
+  .field .helper{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin:-2px 0 8px;line-height:1.4}
+  .panel .sub{font-size:.95rem;color:var(--muted);margin-bottom:12px}
+  .progress{font-size:.95rem;font-weight:700;color:var(--purple);margin-top:12px}
+  @media(prefers-color-scheme:dark){.progress{color:#ddd3ff}}
+  /* Facebook ad look */
+  .demo-ad-label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ad{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06)}
+  .ad-top{padding:12px 16px 0;align-items:flex-start}
+  .avatar{width:40px;height:40px;font-size:1.05rem}
+  .fb-meta{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted)}
+  .fb-meta svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
+  .fb-dots{margin-left:auto;display:flex;gap:12px;align-items:center;color:var(--muted)}
+  .fb-dots svg{width:20px;height:20px;fill:currentColor}
+  .ad-copy{padding:8px 16px 12px;font-size:.98rem}
+  .cover{background:#e9eef6;padding:30px 20px;display:flex;justify-content:center}
+  @media(prefers-color-scheme:dark){.cover{background:#241e42}}
+  .book{background:#ffffff;color:#191423;border-radius:4px 10px 10px 4px;border-left:8px solid var(--purple);box-shadow:0 10px 24px rgba(0,0,0,.18);padding:28px 24px;max-width:290px;width:100%;text-align:center}
+  .book .free{display:inline-block;background:var(--purple);color:#fff;border:none;border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .book .title{font-size:1.5rem;font-weight:800;line-height:1.25;color:#191423}
+  .book .by{margin-top:10px;font-size:.9rem;color:#6b647f}
+  .book .dl{margin-top:16px;font-size:.85rem;font-weight:700;color:var(--purple)}
+  .linkbar{display:flex;align-items:center;gap:12px;background:#f0f2f5;padding:10px 16px}
+  @media(prefers-color-scheme:dark){.linkbar{background:#2a2447}}
+  .linkbar .dom{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .linkbar .head{font-weight:700;font-size:.98rem;line-height:1.25}
+  .linkbar .desc{font-size:.85rem;color:var(--muted);line-height:1.3}
+  .dl-btn{margin-left:auto;flex:0 0 auto;background:#e4e6eb;color:#050505;border:none;border-radius:6px;padding:9px 18px;font-weight:600;cursor:pointer;font-size:.92rem;min-height:42px;font-family:inherit}
+  @media(prefers-color-scheme:dark){.dl-btn{background:#3d3663;color:var(--ink)}}
+  .fb-actions{display:flex;border-top:1px solid var(--line);padding:6px 8px}
+  .fb-actions span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:.9rem;font-weight:600;padding:7px 0}
+  .fb-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .form{display:none;border-top:1px solid var(--line)}
+  .form.show{display:block}
+  /* End */
+  .end{padding:40px 0 56px}
+  .blocks{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:32px}
+  @media(min-width:760px){.blocks{grid-template-columns:repeat(3,1fr)}}
+  .block{background:var(--soft);border-radius:18px;padding:24px 20px;text-align:center;font-size:1.05rem;font-weight:600;line-height:1.45}
+  .cta{text-align:center}
+  .cta p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+  footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="label">Demo only. No real ad or email.</p>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>See how new leads become booked calls.</h1>
+    <p>Try it yourself. It takes one minute.</p>
+    <a class="btn" href="#demo">Start the demo</a>
+  </div>
+</header>
+
+<div class="wrap steps-row">
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t">Free guide ad</span></li>
+    <li class="arrow" aria-hidden="true">→</li>
+    <li><span class="n">2</span><span class="t">Lead form</span></li>
+    <li class="arrow" aria-hidden="true">→</li>
+    <li><span class="n">3</span><span class="t">Saved in sheet</span></li>
+    <li class="arrow" aria-hidden="true">→</li>
+    <li><span class="n">4</span><span class="t">Instant email</span></li>
+    <li class="arrow" aria-hidden="true">→</li>
+    <li><span class="n">5</span><span class="t">Follow-ups</span></li>
+  </ol>
+</div>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <h2>Try it</h2>
+
+    <div class="howto">
+      <h3>What you need to do</h3>
+      <ol>
+        <li>Type your firm name and guide title below. Watch the ad change.</li>
+        <li>Tap Download on the ad. Fill the form like a new lead, then tap Submit.</li>
+        <li>See the lead in your sheet and the instant email.</li>
+        <li>Tap the Day buttons to see the 3 follow-up emails.</li>
+        <li>Tap Reply, Booked or Unsubscribe. Follow-ups stop at once.</li>
+      </ol>
+    </div>
+
+    <p class="status" id="explainer" aria-live="polite">Follow the 5 steps above. Start with your firm name.</p>
+
+    <div class="personalise">
+      <label class="field"><span>Your firm name</span><span class="helper">Your business name. It appears on the ad and in the emails.</span><input type="text" id="firmInput" value="ClearPath Financial" autocomplete="off"></label>
+      <label class="field"><span>Your free guide title</span><span class="helper">The guide your ad offers, for example: The 5-Year Retirement Checklist.</span><input type="text" id="guideInput" value="Retirement Planning Guide" autocomplete="off"></label>
+    </div>
+
+    <div class="grid">
+      <div>
+        <p class="demo-ad-label">Demo ad</p>
+        <div class="ad">
+          <div class="ad-top">
+            <div class="avatar" id="adAvatar">C</div>
+            <div>
+              <div class="who" data-firm>ClearPath Financial</div>
+              <div class="fb-meta">Sponsored · <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3a15 15 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4zM5 8a8 8 0 0 1 4.3-3.3A15 15 0 0 0 8 8H5zm-1.9 5a8 8 0 0 1 0-2H8.3a17 17 0 0 0 0 2H3.1zm.9 3h3a15 15 0 0 0 1.3 3.3A8 8 0 0 1 4 16zm3 0h4v4a13 13 0 0 1-2.9-4H7zm6 4v-4h4.1a13 13 0 0 1-2.9 4H13zm2.7-.7A15 15 0 0 0 17 16h3a8 8 0 0 1-4.3 3.3zM15.7 13a17 17 0 0 0 0-2h4.2a8 8 0 0 1 0 2h-4.2zm-2.7-2v2H11v-2h2zm-2-1V6.6A15 15 0 0 1 13 6v4h-2z"/></svg></div>
+            </div>
+            <div class="fb-dots" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5z"/></svg>
+            </div>
+          </div>
+          <p class="ad-copy">Planning to retire in the next 5 years? Get our free guide: <span data-guide>Retirement Planning Guide</span>.</p>
+          <div class="cover">
+            <div class="book">
+              <span class="free">Free guide</span>
+              <div class="title" data-guide>Retirement Planning Guide</div>
+              <div class="by">From <span data-firm>ClearPath Financial</span></div>
+              <div class="dl">Download your copy ↓</div>
+            </div>
+          </div>
+          <div class="linkbar">
+            <div>
+              <div class="dom" id="adDomain">clearpathfinancial.com</div>
+              <div class="head">Download your free guide</div>
+              <div class="desc">Get the <span data-guide>Retirement Planning Guide</span> sent to your email.</div>
+            </div>
+            <button type="button" class="dl-btn" id="adDownloadBtn">Download</button>
+          </div>
+          <div class="fb-actions" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12 3c1.5 0 2.5 1 2.5 2.5L14 11h5.5a2 2 0 0 1 2 2.4l-1 6A2 2 0 0 1 18.5 21H9"/><path d="M7 11H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>Like</span>
+            <span><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>Comment</span>
+            <span><svg viewBox="0 0 24 24"><path d="M13 5l8 6-8 6v-4C7 13 4.5 15.5 3 19c0-6 3.5-10 10-11V5z"/></svg>Share</span>
+          </div>
+          <form class="form" id="leadForm" novalidate>
+            <h3>Download the free guide</h3>
+            <div class="stack">
+              <label class="field"><span>Full name</span><input type="text" id="leadName" value="Sarah Mitchell" autocomplete="off"></label>
+              <label class="field"><span>Email</span><input type="email" id="leadEmail" value="sarah@example.com" autocomplete="off"></label>
+              <label class="field"><span>Phone</span><input type="tel" id="leadPhone" value="+1 555 010 2233" autocomplete="off"></label>
+              <button type="submit" class="btn btn-fb">Submit</button>
+            </div>
+            <div class="dup" id="dupWarning" role="alert"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="stack-col">
+        <div class="panel">
+          <h3>See the follow-up emails</h3>
+          <p class="sub">In real life these send on their own. Here, tap a day to see each email.</p>
+          <p class="day">Today is <b id="dayDisplay">Day 0</b></p>
+          <button type="button" class="btn btn-small" id="advanceBtn">Day 2 follow-up</button>
+          <p class="progress" id="fuProgress">Follow-up 0 of 3 sent.</p>
+        </div>
+
+        <div class="panel">
+          <h3>What if the lead answers?</h3>
+          <p class="sub">Tap one. The follow-up emails stop right away.</p>
+          <div class="actions" style="margin-top:0">
+            <button type="button" class="btn btn-green btn-small" id="replyBtn" disabled>Lead replies</button>
+            <button type="button" class="btn btn-small" id="bookBtn" disabled>Lead books a call</button>
+            <button type="button" class="btn btn-red btn-small" id="unsubBtn" disabled>Lead unsubscribes</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Your sheet</h3>
+          <div class="sheet-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Emails</th><th>Next</th></tr></thead>
+              <tbody id="crmBody"></tbody>
+            </table>
+            <div class="empty" id="crmEmpty">No leads yet.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Emails sent</h3>
+          <div id="outbox"><div class="empty">No emails yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reset-row">
+      <button type="button" class="btn btn-ghost" id="resetBtn">Reset demo</button>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="blocks">
+      <div class="block">You get: guide, ad, emails, sheet, report.</div>
+      <div class="block">You do: approve, call leads.</div>
+      <div class="block">Ad spend is paid to Meta. No appointment guarantee.</div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://cal.com/aronnomithu/advisor-discovery-call" target="_blank" rel="noopener">Book a free call</a>
+      <p>Questions? Reply to my email.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Demo only. No real ad or email.</div></footer>
+
+<script>
+(function(){
+  var FOLLOWUP_DAYS=[2,4,6];
+  var day=0, leads={}, leadOrder=[], outbox=[], selectedEmail=null;
+  var firmInput=document.getElementById("firmInput"), guideInput=document.getElementById("guideInput");
+  var leadForm=document.getElementById("leadForm"), nameInput=document.getElementById("leadName"), emailInput=document.getElementById("leadEmail"), phoneInput=document.getElementById("leadPhone");
+  var dupWarning=document.getElementById("dupWarning"), explainer=document.getElementById("explainer"), dayDisplay=document.getElementById("dayDisplay");
+  var crmBody=document.getElementById("crmBody"), crmEmpty=document.getElementById("crmEmpty"), outboxEl=document.getElementById("outbox");
+  var replyBtn=document.getElementById("replyBtn"), bookBtn=document.getElementById("bookBtn"), unsubBtn=document.getElementById("unsubBtn");
+  var advanceBtn=document.getElementById("advanceBtn"), fuProgress=document.getElementById("fuProgress");
+  function firm(){var v=firmInput.value.trim(); return v?v:"Your Firm";}
+  function guide(){var v=guideInput.value.trim(); return v?v:"Free Guide";}
+  function firstName(n){var p=String(n||"").trim().split(/\s+/); return p[0]?p[0]:"there";}
+  function topic(){var g=guide().replace(/\s+guide$/i,"").trim(); return g?g.toLowerCase():"your plan";}
+  function buildEmail(step,lead){
+    var fn=firstName(lead.name), g=guide(), s="The team at "+firm();
+    if(step===0) return {subject:"Your free "+g, body:"Hi "+fn+",\n\nThanks for downloading the "+g+". You can get it here: Guide download link (demo)\n\nBook a short intro call here: Booking link (demo)\n\n"+s};
+    if(step===1) return {subject:"Did the guide help, "+fn+"?", body:"Hi "+fn+",\n\nJust checking the "+g+" reached you. Here is the link again: Guide download link (demo)\n\nBook a short call here: Booking link (demo)\n\n"+s};
+    if(step===2) return {subject:"One thing most people miss", body:"Hi "+fn+",\n\nOne thing the guide covers is how early small decisions change the final result. We can look at your numbers together: Booking link (demo)\n\n"+s};
+    return {subject:"Last note from me", body:"Hi "+fn+",\n\nLast note from me. If "+topic()+" comes up later, the guide is still yours: Guide download link (demo)\n\nIf you want a second opinion on your "+topic()+" plan, book here: Booking link (demo)\n\n"+s};
+  }
+  function setStatus(t){explainer.textContent=t;}
+  function nextText(lead){
+    if(lead.status!=="Active") return "Stopped";
+    var idx=lead.emailsSent-1;
+    if(idx>=FOLLOWUP_DAYS.length) return "Done";
+    return "Day "+(lead.createdDay+FOLLOWUP_DAYS[idx]);
+  }
+  function renderCRM(){
+    crmBody.innerHTML="";
+    if(!leadOrder.length){crmEmpty.style.display="block"; return;}
+    crmEmpty.style.display="none";
+    leadOrder.forEach(function(em){
+      var lead=leads[em], tr=document.createElement("tr");
+      [["Name",lead.name],["Email",lead.email],["Phone",lead.phone],["Status",null],["Emails",String(lead.emailsSent)],["Next",nextText(lead)]].forEach(function(pair){
+        var td=document.createElement("td"); td.setAttribute("data-label",pair[0]);
+        if(pair[0]==="Status"){var sp=document.createElement("span"); sp.className="status-pill "+lead.status; sp.textContent=lead.status; td.appendChild(sp);}
+        else td.textContent=pair[1];
+        tr.appendChild(td);
+      });
+      crmBody.appendChild(tr);
+    });
+  }
+  function renderOutbox(){
+    outboxEl.innerHTML="";
+    if(!outbox.length){var e=document.createElement("div"); e.className="empty"; e.textContent="No emails yet."; outboxEl.appendChild(e); return;}
+    outbox.forEach(function(mail){
+      var card=document.createElement("div"); card.className="email";
+      var tag=document.createElement("span"); tag.className="tag"; tag.textContent=mail.step===0?"Instant email":"Follow-up "+mail.step+" of "+FOLLOWUP_DAYS.length+" · Day "+mail.day;
+      var subj=document.createElement("div"); subj.className="subj"; subj.textContent=mail.subject;
+      var to=document.createElement("div"); to.className="to"; to.textContent="To: "+mail.to+" · From: "+firm();
+      var body=document.createElement("div"); body.className="body"; body.textContent=mail.body;
+      card.appendChild(tag); card.appendChild(subj); card.appendChild(to); card.appendChild(body);
+      outboxEl.appendChild(card);
+    });
+  }
+  function selectedLead(){
+    if(selectedEmail&&leads[selectedEmail]) return leads[selectedEmail];
+    if(leadOrder.length) return leads[leadOrder[leadOrder.length-1]];
+    return null;
+  }
+  function refresh(){
+    dayDisplay.textContent="Day "+day;
+    renderCRM(); renderOutbox();
+    var lead=selectedLead(), active=!!lead&&lead.status==="Active";
+    replyBtn.disabled=!active; bookBtn.disabled=!active; unsubBtn.disabled=!active;
+    var sentCount=lead?Math.max(0,Math.min(lead.emailsSent-1,FOLLOWUP_DAYS.length)):0;
+    fuProgress.textContent="Follow-up "+sentCount+" of "+FOLLOWUP_DAYS.length+" sent.";
+    if(lead&&lead.status==="Active"){
+      var idx=lead.emailsSent-1;
+      advanceBtn.textContent=idx<FOLLOWUP_DAYS.length?("Day "+(lead.createdDay+FOLLOWUP_DAYS[idx])+" follow-up"):"All follow-ups sent";
+      advanceBtn.disabled=idx>=FOLLOWUP_DAYS.length;
+    } else if(lead&&lead.status==="Completed"){
+      advanceBtn.textContent="All follow-ups sent"; advanceBtn.disabled=true;
+    } else if(lead){
+      advanceBtn.textContent="Follow-ups stopped"; advanceBtn.disabled=true;
+    } else {
+      advanceBtn.textContent="Day 2 follow-up"; advanceBtn.disabled=false;
+    }
+  }
+  function sendEmail(lead,step,onDay){
+    var mail=buildEmail(step,lead); mail.to=lead.email; mail.step=step; mail.day=onDay;
+    outbox.push(mail); lead.emailsSent+=1;
+    if(step>=FOLLOWUP_DAYS.length) lead.status="Completed";
+  }
+  function sync(){
+    document.querySelectorAll("[data-firm]").forEach(function(el){el.textContent=firm();});
+    document.querySelectorAll("[data-guide]").forEach(function(el){el.textContent=guide();});
+    document.getElementById("adAvatar").textContent=firm().charAt(0).toUpperCase()||"A";
+    var slug=firm().toLowerCase().replace(/[^a-z0-9]+/g,"");
+    document.getElementById("adDomain").textContent=(slug?slug:"yourfirm")+".com";
+    renderOutbox();
+  }
+  document.getElementById("adDownloadBtn").addEventListener("click",function(){
+    leadForm.classList.add("show");
+    setStatus("Fill the form like a new lead, then tap Submit.");
+    nameInput.focus();
+  });
+  firmInput.addEventListener("input",sync); guideInput.addEventListener("input",sync);
+  leadForm.addEventListener("submit",function(e){
+    e.preventDefault(); dupWarning.className="dup"; dupWarning.textContent="";
+    var name=nameInput.value.trim(), email=emailInput.value.trim().toLowerCase(), phone=phoneInput.value.trim();
+    if(!name||!email||!phone){setStatus("Fill in name, email and phone."); return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setStatus("Check the email address."); return;}
+    if(leads[email]){
+      dupWarning.textContent="Already in the sheet. No second row added.";
+      dupWarning.className="dup show";
+      selectedEmail=email; setStatus("Already in the sheet. No second row added."); refresh(); return;
+    }
+    var lead={name:name,email:email,phone:phone,status:"Active",emailsSent:0,createdDay:day};
+    leads[email]=lead; leadOrder.push(email); selectedEmail=email;
+    sendEmail(lead,0,day);
+    setStatus("Lead saved. Email sent with guide and booking link.");
+    refresh();
+  });
+  document.getElementById("advanceBtn").addEventListener("click",function(){
+    day+=2; var sent=[];
+    leadOrder.forEach(function(em){
+      var lead=leads[em];
+      while(lead.status==="Active"){
+        var idx=lead.emailsSent-1; if(idx>=FOLLOWUP_DAYS.length) break;
+        var due=lead.createdDay+FOLLOWUP_DAYS[idx]; if(due>day) break;
+        var step=lead.emailsSent; sendEmail(lead,step,day); sent.push(step);
+      }
+    });
+    if(!leadOrder.length) setStatus("Submit the form first.");
+    else if(sent.length===1) setStatus("Follow-up "+sent[0]+" of "+FOLLOWUP_DAYS.length+" sent.");
+    else if(sent.length>1) setStatus(sent.length+" follow-ups sent.");
+    else {
+      var lead=selectedLead();
+      if(lead&&lead.status==="Completed") setStatus("All follow-ups sent. Done.");
+      else if(lead&&lead.status!=="Active") setStatus("Follow-ups stopped.");
+      else setStatus("No email due yet.");
+    }
+    refresh();
+  });
+  function stop(status){
+    var lead=selectedLead(); if(!lead||lead.status!=="Active") return;
+    lead.status=status; setStatus("Follow-ups stopped."); refresh();
+  }
+  replyBtn.addEventListener("click",function(){stop("Replied");});
+  bookBtn.addEventListener("click",function(){stop("Booked");});
+  unsubBtn.addEventListener("click",function(){stop("Unsubscribed");});
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    day=0; leads={}; leadOrder=[]; outbox=[]; selectedEmail=null;
+    dupWarning.className="dup"; dupWarning.textContent="";
+    nameInput.value="Sarah Mitchell"; emailInput.value="sarah@example.com"; phoneInput.value="+1 555 010 2233";
+    leadForm.classList.remove("show");
+    setStatus("Follow the 5 steps above. Start with your firm name."); refresh();
+  });
+  sync(); refresh();
+})();
+</script>
+</body>
+</html>
