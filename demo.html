@@ -152,6 +152,53 @@
   .fb-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .form{display:none;border-top:1px solid var(--line)}
   .form.show{display:block}
+  /* Outreach */
+  .outreach{padding:8px 0 48px;border-top:1px solid var(--line)}
+  .pkg-label{text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+  .outreach h2{font-size:1.9rem;text-align:center;line-height:1.15;max-width:16em;margin:0 auto}
+  .outreach-sub{text-align:center;color:var(--muted);font-size:1.08rem;margin:10px auto 0;max-width:28em}
+  .demo-only-small{text-align:center;font-size:.82rem;color:var(--muted);margin-top:8px}
+  .tabs{display:flex;gap:8px;max-width:560px;margin:22px auto 18px;background:var(--soft);padding:6px;border-radius:999px}
+  .tab{flex:1;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.96rem;border-radius:999px;padding:11px 10px;cursor:pointer;font-family:inherit;min-height:48px;line-height:1.2}
+  .tab.active{background:var(--purple);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  @media(prefers-color-scheme:dark){.tab.active{color:#17122b}}
+  .outreach-panel{max-width:680px;margin:0 auto}
+  .outreach-panel[hidden]{display:none}
+  .msg-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.05)}
+  .msg-head{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .li-badge{margin-left:auto;background:#0a66c2;color:#fff;font-weight:800;font-size:.78rem;border-radius:6px;padding:5px 9px;letter-spacing:.02em;flex:0 0 auto}
+  .mail-badge{margin-left:auto;background:var(--soft);color:var(--purple);font-weight:800;font-size:.78rem;border-radius:999px;padding:5px 10px;flex:0 0 auto}
+  .msg-to{padding:10px 16px 0;font-size:.9rem;color:var(--muted)}
+  .msg-to b{color:var(--ink)}
+  .msg-body{padding:12px 16px 16px;font-size:1rem;line-height:1.55}
+  .msg-body p+p{margin-top:10px}
+  .book-link{color:#0a66c2;font-weight:700;text-decoration:underline;word-break:break-all}
+  @media(prefers-color-scheme:dark){.book-link{color:#7db3e8}}
+  .mail-subj{padding:12px 16px 0;font-weight:800;font-size:1.05rem}
+  .reply-bubble{margin:14px 16px 0;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.98rem}
+  .reply-bubble b{display:block;font-size:.85rem;margin-bottom:4px}
+  .outreach-action{text-align:center;margin-top:16px}
+  .outreach-action .btn{width:100%;max-width:360px}
+  .result-box{display:none;margin-top:18px}
+  .result-box.show{display:block}
+  .cal-confirm{border:1.5px solid var(--green);background:var(--green-soft);border-radius:14px;padding:16px;text-align:center}
+  .cal-confirm .check{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-weight:900;font-size:1.1rem}
+  @media(prefers-color-scheme:dark){.cal-confirm .check{color:#0d2016}}
+  .cal-confirm .ct{font-weight:800;font-size:1.05rem;line-height:1.3}
+  .cal-confirm .cs{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .cal-wrap{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .cal-title{padding:10px 14px;font-weight:800;font-size:.95rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .cal-title span{font-weight:600;color:var(--muted);font-size:.85rem}
+  .cal-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+  .cal-dow{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center;padding:8px 2px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .cal-cell{min-height:92px;padding:6px 5px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+  .cal-cell:last-child{border-right:none}
+  .cal-time{font-size:.68rem;color:var(--muted);text-align:center;margin-bottom:4px}
+  .cal-event{background:var(--purple);color:#fff;border-radius:8px;padding:7px 6px;font-size:.74rem;line-height:1.3;text-align:center;font-weight:700}
+  @media(prefers-color-scheme:dark){.cal-event{color:#17122b}}
+  .cal-event b{display:block;font-size:.78rem}
+  .on-cal{text-align:center;font-weight:700;color:var(--purple);margin-top:14px;font-size:1rem}
+  @media(prefers-color-scheme:dark){.on-cal{color:#ddd3ff}}
   /* End */
   .end{padding:40px 0 56px}
   .blocks{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:32px}
@@ -302,6 +349,107 @@
   </div>
 </section>
 
+<section class="outreach" id="outreach">
+  <div class="wrap">
+    <p class="pkg-label">Full package</p>
+    <h2>Two more ways meetings get booked</h2>
+    <p class="outreach-sub">We also reach your target clients directly.</p>
+    <p class="demo-only-small">Demo only. No real message or email.</p>
+
+    <div class="tabs" role="tablist" aria-label="Outreach type">
+      <button type="button" class="tab active" id="tabLinkedIn" role="tab" aria-selected="true">LinkedIn outreach</button>
+      <button type="button" class="tab" id="tabEmail" role="tab" aria-selected="false">Cold email outreach</button>
+    </div>
+
+    <!-- LinkedIn path -->
+    <div class="outreach-panel" id="panelLinkedIn" role="tabpanel">
+      <div class="msg-card">
+        <div class="msg-head">
+          <div class="avatar" id="liAvatar">C</div>
+          <div>
+            <div class="who"><span data-firm>ClearPath Financial</span></div>
+            <div class="meta">Financial Advisor at <span data-firm>ClearPath Financial</span></div>
+          </div>
+          <span class="li-badge">in</span>
+        </div>
+        <p class="msg-to">To: <b>Sarah Mitchell, Business Owner</b></p>
+        <div class="msg-body">
+          <p>Hi Sarah, I help business owners plan their finances with confidence. Open to a short intro call this week? You can pick a time here: <span class="book-link cal-link">calendly.com/yourfirm/intro-call</span></p>
+        </div>
+        <div id="liReply" class="result-box" style="margin-top:0">
+          <div class="reply-bubble" style="margin-bottom:16px"><b>Sarah Mitchell</b>Sounds good. I just booked Thursday 10:00 AM.</div>
+        </div>
+      </div>
+      <div class="outreach-action">
+        <button type="button" class="btn" id="liReplyBtn">Sarah replies</button>
+      </div>
+      <div class="result-box" id="liResult">
+        <div class="cal-confirm">
+          <div class="check" aria-hidden="true">✓</div>
+          <div class="ct">Meeting booked</div>
+          <div style="font-weight:700;margin-top:2px">Intro Call with Sarah Mitchell</div>
+          <div class="cs">Thursday 10:00 AM · 30 minutes</div>
+        </div>
+        <div class="cal-wrap" aria-label="Advisor calendar, week view">
+          <div class="cal-title"><span data-firm>ClearPath Financial</span><span>Your calendar</span></div>
+          <div class="cal-grid">
+            <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div>
+            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
+            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
+            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
+            <div class="cal-cell"><div class="cal-time">10:00 AM</div><div class="cal-event"><b>Intro Call</b>Sarah Mitchell</div></div>
+            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
+          </div>
+        </div>
+        <p class="on-cal">The meeting is now on your calendar.</p>
+      </div>
+    </div>
+
+    <!-- Cold email path -->
+    <div class="outreach-panel" id="panelEmail" role="tabpanel" hidden>
+      <div class="msg-card">
+        <div class="msg-head">
+          <div class="avatar" id="emAvatar">C</div>
+          <div>
+            <div class="who"><span data-firm>ClearPath Financial</span></div>
+            <div class="meta">To: James Carter, Business Owner</div>
+          </div>
+          <span class="mail-badge">Email</span>
+        </div>
+        <div class="mail-subj">quick intro, James?</div>
+        <div class="msg-body">
+          <p>Hi James, I help business owners get clear on their finances. Open to a short intro call? Pick a time that suits you: <span class="book-link cal-link">calendly.com/yourfirm/intro-call</span></p>
+          <p>Thanks,<br><span data-firm>ClearPath Financial</span></p>
+        </div>
+      </div>
+      <div class="outreach-action">
+        <button type="button" class="btn" id="emBookBtn">James books a meeting</button>
+      </div>
+      <div class="result-box" id="emResult">
+        <div class="cal-confirm">
+          <div class="check" aria-hidden="true">✓</div>
+          <div class="ct">Meeting booked</div>
+          <div style="font-weight:700;margin-top:2px">Intro Call with James Carter</div>
+          <div class="cs">Tuesday 2:00 PM · 30 minutes</div>
+        </div>
+        <div class="cal-wrap" aria-label="Advisor calendar, week view">
+          <div class="cal-title"><span data-firm>ClearPath Financial</span><span>Your calendar</span></div>
+          <div class="cal-grid">
+            <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div>
+            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
+            <div class="cal-cell"><div class="cal-time">2:00 PM</div><div class="cal-event"><b>Intro Call</b>James Carter</div></div>
+            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
+            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
+            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
+          </div>
+        </div>
+        <p class="on-cal">The meeting is now on your calendar.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <section class="end">
   <div class="wrap">
     <div class="blocks">
@@ -406,10 +554,43 @@
   function sync(){
     document.querySelectorAll("[data-firm]").forEach(function(el){el.textContent=firm();});
     document.querySelectorAll("[data-guide]").forEach(function(el){el.textContent=guide();});
-    document.getElementById("adAvatar").textContent=firm().charAt(0).toUpperCase()||"A";
+    var initial=firm().charAt(0).toUpperCase()||"A";
+    document.getElementById("adAvatar").textContent=initial;
+    var liAv=document.getElementById("liAvatar"); if(liAv) liAv.textContent=initial;
+    var emAv=document.getElementById("emAvatar"); if(emAv) emAv.textContent=initial;
     var slug=firm().toLowerCase().replace(/[^a-z0-9]+/g,"");
     document.getElementById("adDomain").textContent=(slug?slug:"yourfirm")+".com";
+    document.querySelectorAll(".cal-link").forEach(function(el){el.textContent="calendly.com/"+(slug?slug:"yourfirm")+"/intro-call";});
     renderOutbox();
+  }
+  /* Outreach tabs and booking flow */
+  var tabLinkedIn=document.getElementById("tabLinkedIn"), tabEmail=document.getElementById("tabEmail");
+  var panelLinkedIn=document.getElementById("panelLinkedIn"), panelEmail=document.getElementById("panelEmail");
+  var liReplyBtn=document.getElementById("liReplyBtn"), liReply=document.getElementById("liReply"), liResult=document.getElementById("liResult");
+  var emBookBtn=document.getElementById("emBookBtn"), emResult=document.getElementById("emResult");
+  function showTab(which){
+    var isLi=which==="li";
+    tabLinkedIn.classList.toggle("active",isLi); tabLinkedIn.setAttribute("aria-selected",isLi?"true":"false");
+    tabEmail.classList.toggle("active",!isLi); tabEmail.setAttribute("aria-selected",!isLi?"true":"false");
+    panelLinkedIn.hidden=!isLi; panelEmail.hidden=isLi;
+  }
+  if(tabLinkedIn) tabLinkedIn.addEventListener("click",function(){showTab("li");});
+  if(tabEmail) tabEmail.addEventListener("click",function(){showTab("email");});
+  if(liReplyBtn) liReplyBtn.addEventListener("click",function(){
+    liReply.classList.add("show"); liResult.classList.add("show");
+    liReplyBtn.textContent="Booked on your calendar"; liReplyBtn.disabled=true;
+  });
+  if(emBookBtn) emBookBtn.addEventListener("click",function(){
+    emResult.classList.add("show");
+    emBookBtn.textContent="Booked on your calendar"; emBookBtn.disabled=true;
+  });
+  function resetOutreach(){
+    if(liReply) liReply.classList.remove("show");
+    if(liResult) liResult.classList.remove("show");
+    if(emResult) emResult.classList.remove("show");
+    if(liReplyBtn){liReplyBtn.disabled=false; liReplyBtn.textContent="Sarah replies";}
+    if(emBookBtn){emBookBtn.disabled=false; emBookBtn.textContent="James books a meeting";}
+    showTab("li");
   }
   document.getElementById("adDownloadBtn").addEventListener("click",function(){
     leadForm.classList.add("show");
@@ -466,6 +647,7 @@
     dupWarning.className="dup"; dupWarning.textContent="";
     nameInput.value="Sarah Mitchell"; emailInput.value="sarah@example.com"; phoneInput.value="+1 555 010 2233";
     leadForm.classList.remove("show");
+    resetOutreach();
     setStatus("Follow the 5 steps above. Start with your firm name."); refresh();
   });
   sync(); refresh();
