@@ -12,10 +12,10 @@
     --bg:#ffffff; --surface:#ffffff; --soft:#f5f2ff; --line:#e6e1f5;
     --ink:#191423; --muted:#6b647f; --purple:#6d28d9; --purple-dark:#4c1d95;
     --green:#177245; --green-soft:#e6f4ec; --red:#b3261e; --red-soft:#fdecea;
-    --amber:#8a5a00; --amber-soft:#fff4d6; --blue:#1877f2;
+    --amber:#8a5a00; --amber-soft:#fff4d6; --blue:#1877f2; --li:#0a66c2;
   }
   @media (prefers-color-scheme:dark){
-    :root{--bg:#131022;--surface:#1e1936;--soft:#28204a;--line:#383058;--ink:#f4f1ff;--muted:#b8b0d6;--purple:#a78bfa;--purple-dark:#c4b5fd;--green:#5fce96;--green-soft:#173527;--red:#ff9d97;--red-soft:#3d1a17;--amber:#f2c14e;--amber-soft:#3a2f10}
+    :root{--bg:#131022;--surface:#1e1936;--soft:#28204a;--line:#383058;--ink:#f4f1ff;--muted:#b8b0d6;--purple:#a78bfa;--purple-dark:#c4b5fd;--green:#5fce96;--green-soft:#173527;--red:#ff9d97;--red-soft:#3d1a17;--amber:#f2c14e;--amber-soft:#3a2f10;--li:#7db3e8}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -26,78 +26,113 @@
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
   .label{text-align:center;font-size:.85rem;font-weight:600;color:var(--muted);padding:14px 16px 0}
   /* Hero */
-  .hero{padding:48px 0 36px;text-align:center}
-  .hero h1{font-size:2.6rem;max-width:12em;margin:0 auto}
-  @media(min-width:700px){.hero h1{font-size:3.6rem}}
-  .hero p{margin:18px auto 0;font-size:1.2rem;color:var(--muted)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid transparent;padding:14px 28px;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:52px;background:var(--purple);color:#fff;transition:opacity .15s, transform .1s}
+  .hero{padding:40px 0 8px;text-align:center}
+  .hero h1{font-size:2.4rem;max-width:14em;margin:0 auto}
+  @media(min-width:700px){.hero h1{font-size:3.2rem}}
+  .hero p{margin:14px auto 0;font-size:1.15rem;color:var(--muted);max-width:30em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid transparent;padding:14px 28px;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:52px;background:var(--purple);color:#fff;transition:opacity .15s, transform .1s;font-family:inherit}
   .btn:active{transform:scale(.98)}
   .btn:hover{opacity:.92}
   @media(prefers-color-scheme:dark){.btn{color:#17122b}}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--purple);color:var(--purple);opacity:1}
-  .hero .btn{margin-top:28px}
-  /* Steps row */
-  .steps-row{padding:10px 0 44px}
-  .steps{display:flex;flex-direction:column;gap:6px;align-items:center;list-style:none;margin:0;padding:24px 16px;background:var(--soft);border-radius:20px}
-  @media(min-width:760px){.steps{flex-direction:row;justify-content:space-between;padding:28px 24px}}
-  .steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;flex:1}
-  .steps .n{font-size:2rem;font-weight:800;color:var(--purple);line-height:1}
-  .steps .t{font-size:1rem;font-weight:700;line-height:1.2}
-  .arrow{font-size:1.4rem;color:var(--muted);transform:rotate(90deg);line-height:1}
-  @media(min-width:760px){.arrow{transform:none}}
-  /* Demo */
-  .demo{padding:16px 0 48px}
-  .demo h2{font-size:2rem;text-align:center;margin-bottom:8px}
-  .status{max-width:560px;margin:0 auto 28px;text-align:center;font-size:1.1rem;font-weight:600;color:var(--purple);background:var(--soft);border-radius:12px;padding:14px 18px;min-height:56px}
-  @media(prefers-color-scheme:dark){.status{color:#ddd3ff}}
-  .personalise{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto 24px}
-  @media(min-width:640px){.personalise{grid-template-columns:1fr 1fr}}
-  label.field{display:block}
-  label.field span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--muted)}
-  input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-size:1rem;min-height:50px;font-family:inherit}
-  input:focus{outline:3px solid var(--soft);border-color:var(--purple)}
-  .grid{display:grid;grid-template-columns:1fr;gap:24px}
-  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
-  /* Ad card */
-  .ad{border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
-  .ad-top{display:flex;gap:12px;align-items:center;padding:18px 18px 8px}
-  .avatar{width:48px;height:48px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;flex:0 0 auto}
-  @media(prefers-color-scheme:dark){.avatar{color:#17122b}}
-  .who{font-weight:800}
-  .meta{font-size:.85rem;color:var(--muted)}
-  .ad-copy{padding:6px 18px 16px;font-size:1rem}
-  .cover{background:var(--purple);color:#fff;text-align:center;padding:32px 20px}
-  @media(prefers-color-scheme:dark){.cover{background:#2c2350}}
-  .cover .free{display:inline-block;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:4px 14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-  .cover .title{font-size:1.6rem;font-weight:800;line-height:1.2}
-  .cover .by{margin-top:8px;opacity:.9;font-size:.95rem}
-  .form{padding:20px 18px}
-  .form h3{font-size:1.15rem;margin-bottom:14px}
-  .form .stack{display:grid;gap:12px}
-  .btn-fb{background:var(--blue);color:#fff;width:100%}
-  @media(prefers-color-scheme:dark){.btn-fb{color:#fff}}
-  .dup{display:none;margin-top:14px;background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:12px 14px;font-weight:700;font-size:.95rem}
-  .dup.show{display:block}
-  /* Panels */
-  .stack-col{display:grid;gap:20px}
-  .panel{border:1.5px solid var(--line);border-radius:20px;padding:20px}
-  .panel h3{font-size:1.15rem;margin-bottom:14px}
-  .day{font-size:1.1rem;font-weight:800;margin-bottom:14px}
-  .day b{color:var(--purple)}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .btn-small{padding:10px 18px;font-size:.98rem;min-height:48px}
   .btn-green{background:var(--green);color:#fff}
   @media(prefers-color-scheme:dark){.btn-green{color:#0d2016}}
   .btn-red{background:transparent;color:var(--red);border-color:var(--red)}
   .btn[disabled]{opacity:.4;cursor:not-allowed}
-  /* Sheet */
+  /* Personalise */
+  .personalise{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:26px auto 6px;text-align:left}
+  @media(min-width:640px){.personalise{grid-template-columns:1fr 1fr}}
+  label.field{display:block}
+  label.field span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--muted)}
+  .field .helper{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin:-2px 0 8px;line-height:1.4}
+  input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-size:1rem;min-height:50px;font-family:inherit}
+  input:focus{outline:3px solid var(--soft);border-color:var(--purple)}
+  /* Chapters */
+  .chapters{display:flex;flex-direction:column;gap:8px;max-width:760px;margin:22px auto 0;background:var(--soft);padding:8px;border-radius:18px}
+  @media(min-width:720px){.chapters{flex-direction:row}}
+  .chapter{flex:1;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:1rem;border-radius:12px;padding:12px 10px;cursor:pointer;font-family:inherit;min-height:56px;line-height:1.25}
+  .chapter small{display:block;font-weight:600;font-size:.78rem;margin-top:2px}
+  .chapter.active{background:var(--purple);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  @media(prefers-color-scheme:dark){.chapter.active{color:#17122b}}
+  /* Journey shell */
+  .journey{padding:28px 0 48px}
+  .journey[hidden]{display:none}
+  .journey-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto 4px}
+  .journey-head h2{font-size:1.65rem;line-height:1.15}
+  .pkg-tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--soft);color:var(--purple);border-radius:999px;padding:4px 11px;margin-bottom:8px}
+  .reset-link{background:none;border:none;color:var(--purple);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px;padding:8px 4px;flex:0 0 auto}
+  .journey-sub{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.02rem}
+  .progress-wrap{max-width:680px;margin:16px auto 18px}
+  .progress-text{font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .progress-bar{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--purple);border-radius:999px;transition:width .3s;width:12%}
+  /* Steps */
+  .step{display:none;max-width:680px;margin:0 auto}
+  .step.active{display:block}
+  .step-card{border:1.5px solid var(--line);border-radius:20px;padding:20px;background:var(--surface)}
+  .instr{font-size:1.08rem;font-weight:600;margin-bottom:16px}
+  .note{font-size:.95rem;color:var(--muted);margin-top:14px}
+  .step-actions{margin-top:18px;text-align:center}
+  .step-actions .btn{width:100%;max-width:380px}
+  .badge-live{display:none;background:var(--green-soft);color:var(--green);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.9rem;margin-top:14px}
+  .badge-live.show{display:inline-block}
+  .status-line{max-width:680px;margin:0 auto 14px;text-align:center;font-size:1rem;font-weight:600;color:var(--purple);background:var(--soft);border-radius:12px;padding:12px 16px}
+  @media(prefers-color-scheme:dark){.status-line{color:#ddd3ff}}
+  /* Facebook page card */
+  .page-card{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .page-cover{height:84px;background:var(--purple)}
+  @media(prefers-color-scheme:dark){.page-cover{background:#2c2350}}
+  .page-info{display:flex;gap:14px;padding:0 16px 16px;margin-top:-28px;align-items:flex-end}
+  .page-avatar{width:64px;height:64px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;border:3px solid var(--surface);flex:0 0 auto}
+  @media(prefers-color-scheme:dark){.page-avatar{color:#17122b}}
+  .page-name{font-weight:800;font-size:1.15rem;line-height:1.2}
+  .page-meta{font-size:.88rem;color:var(--muted)}
+  .page-stats{padding:0 16px 16px;font-size:.9rem;color:var(--muted)}
+  /* Facebook ad */
+  .demo-ad-label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ad{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06)}
+  .ad-top{display:flex;gap:12px;align-items:flex-start;padding:12px 16px 0}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;flex:0 0 auto}
+  @media(prefers-color-scheme:dark){.avatar{color:#17122b}}
+  .who{font-weight:800}
+  .meta{font-size:.85rem;color:var(--muted)}
+  .fb-meta{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted)}
+  .fb-meta svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
+  .fb-dots{margin-left:auto;display:flex;gap:12px;align-items:center;color:var(--muted)}
+  .fb-dots svg{width:20px;height:20px;fill:currentColor}
+  .ad-copy{padding:8px 16px 12px;font-size:.98rem}
+  .cover{background:#e9eef6;padding:30px 20px;display:flex;justify-content:center}
+  @media(prefers-color-scheme:dark){.cover{background:#241e42}}
+  .book{background:#ffffff;color:#191423;border-radius:4px 10px 10px 4px;border-left:8px solid var(--purple);box-shadow:0 10px 24px rgba(0,0,0,.18);padding:28px 24px;max-width:290px;width:100%;text-align:center}
+  .book .free{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .book .title{font-size:1.5rem;font-weight:800;line-height:1.25;color:#191423}
+  .book .by{margin-top:10px;font-size:.9rem;color:#6b647f}
+  .book .dl{margin-top:16px;font-size:.85rem;font-weight:700;color:var(--purple)}
+  .linkbar{display:flex;align-items:center;gap:12px;background:#f0f2f5;padding:10px 16px}
+  @media(prefers-color-scheme:dark){.linkbar{background:#2a2447}}
+  .linkbar .dom{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .linkbar .head{font-weight:700;font-size:.98rem;line-height:1.25}
+  .linkbar .desc{font-size:.85rem;color:var(--muted);line-height:1.3}
+  .dl-btn{margin-left:auto;flex:0 0 auto;background:#e4e6eb;color:#050505;border:none;border-radius:6px;padding:9px 18px;font-weight:600;cursor:pointer;font-size:.92rem;min-height:44px;font-family:inherit}
+  @media(prefers-color-scheme:dark){.dl-btn{background:#3d3663;color:var(--ink)}}
+  .fb-actions{display:flex;border-top:1px solid var(--line);padding:6px 8px}
+  .fb-actions span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:.9rem;font-weight:600;padding:7px 0}
+  .fb-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  /* Lead form */
+  .lead-form{display:grid;gap:12px}
+  .btn-fb{background:var(--blue);color:#fff;width:100%}
+  @media(prefers-color-scheme:dark){.btn-fb{color:#fff}}
+  .form-error{display:none;background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:12px 14px;font-weight:700;font-size:.95rem}
+  .form-error.show{display:block}
+  /* Tables / CRM */
   .sheet-wrap{overflow:hidden;border:1px solid var(--line);border-radius:12px}
   table{width:100%;border-collapse:collapse;font-size:.95rem}
   th{background:#188038;color:#fff;text-align:left;padding:10px 12px}
   td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;word-break:break-word}
   .status-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;background:var(--soft);color:var(--purple)}
-  .status-pill.Replied,.status-pill.Booked{background:var(--green-soft);color:var(--green)}
+  .status-pill.Booked,.status-pill.Replied{background:var(--green-soft);color:var(--green)}
   .status-pill.Unsubscribed{background:var(--red-soft);color:var(--red)}
   .empty{padding:18px;text-align:center;color:var(--muted)}
   @media(max-width:640px){
@@ -107,78 +142,57 @@
     td{border-top:none;padding:5px 14px}
     td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
   }
+  .crm-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.95rem;margin-top:16px}
+  .crm-strip b{font-weight:800}
   /* Emails */
-  .email{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-  .email:last-child{margin-bottom:0}
+  .email{border:1px solid var(--line);border-radius:14px;padding:16px}
   .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--soft);color:var(--purple);border-radius:999px;padding:4px 10px;margin-bottom:8px}
   .subj{font-weight:800;margin-bottom:4px}
   .to{font-size:.85rem;color:var(--muted);margin-bottom:10px}
   .body{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
-  .reset-row{text-align:center;margin-top:28px}
-  /* How to try it */
-  .howto{max-width:640px;margin:0 auto 24px;text-align:left;background:var(--soft);border-radius:16px;padding:20px 22px}
-  .howto h3{font-size:1.1rem;margin-bottom:12px}
-  .howto ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:1rem}
-  .field .helper{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin:-2px 0 8px;line-height:1.4}
-  .panel .sub{font-size:.95rem;color:var(--muted);margin-bottom:12px}
-  .progress{font-size:.95rem;font-weight:700;color:var(--purple);margin-top:12px}
-  @media(prefers-color-scheme:dark){.progress{color:#ddd3ff}}
-  /* Facebook ad look */
-  .demo-ad-label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  .ad{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06)}
-  .ad-top{padding:12px 16px 0;align-items:flex-start}
-  .avatar{width:40px;height:40px;font-size:1.05rem}
-  .fb-meta{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted)}
-  .fb-meta svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
-  .fb-dots{margin-left:auto;display:flex;gap:12px;align-items:center;color:var(--muted)}
-  .fb-dots svg{width:20px;height:20px;fill:currentColor}
-  .ad-copy{padding:8px 16px 12px;font-size:.98rem}
-  .cover{background:#e9eef6;padding:30px 20px;display:flex;justify-content:center}
-  @media(prefers-color-scheme:dark){.cover{background:#241e42}}
-  .book{background:#ffffff;color:#191423;border-radius:4px 10px 10px 4px;border-left:8px solid var(--purple);box-shadow:0 10px 24px rgba(0,0,0,.18);padding:28px 24px;max-width:290px;width:100%;text-align:center}
-  .book .free{display:inline-block;background:var(--purple);color:#fff;border:none;border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-  .book .title{font-size:1.5rem;font-weight:800;line-height:1.25;color:#191423}
-  .book .by{margin-top:10px;font-size:.9rem;color:#6b647f}
-  .book .dl{margin-top:16px;font-size:.85rem;font-weight:700;color:var(--purple)}
-  .linkbar{display:flex;align-items:center;gap:12px;background:#f0f2f5;padding:10px 16px}
-  @media(prefers-color-scheme:dark){.linkbar{background:#2a2447}}
-  .linkbar .dom{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .linkbar .head{font-weight:700;font-size:.98rem;line-height:1.25}
-  .linkbar .desc{font-size:.85rem;color:var(--muted);line-height:1.3}
-  .dl-btn{margin-left:auto;flex:0 0 auto;background:#e4e6eb;color:#050505;border:none;border-radius:6px;padding:9px 18px;font-weight:600;cursor:pointer;font-size:.92rem;min-height:42px;font-family:inherit}
-  @media(prefers-color-scheme:dark){.dl-btn{background:#3d3663;color:var(--ink)}}
-  .fb-actions{display:flex;border-top:1px solid var(--line);padding:6px 8px}
-  .fb-actions span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:.9rem;font-weight:600;padding:7px 0}
-  .fb-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .form{display:none;border-top:1px solid var(--line)}
-  .form.show{display:block}
-  /* Outreach */
-  .outreach{padding:8px 0 48px;border-top:1px solid var(--line)}
-  .pkg-label{text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
-  .outreach h2{font-size:1.9rem;text-align:center;line-height:1.15;max-width:16em;margin:0 auto}
-  .outreach-sub{text-align:center;color:var(--muted);font-size:1.08rem;margin:10px auto 0;max-width:28em}
-  .demo-only-small{text-align:center;font-size:.82rem;color:var(--muted);margin-top:8px}
-  .tabs{display:flex;gap:8px;max-width:560px;margin:22px auto 18px;background:var(--soft);padding:6px;border-radius:999px}
-  .tab{flex:1;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.96rem;border-radius:999px;padding:11px 10px;cursor:pointer;font-family:inherit;min-height:48px;line-height:1.2}
-  .tab.active{background:var(--purple);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-  @media(prefers-color-scheme:dark){.tab.active{color:#17122b}}
-  .outreach-panel{max-width:680px;margin:0 auto}
-  .outreach-panel[hidden]{display:none}
-  .msg-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.05)}
-  .msg-head{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .li-badge{margin-left:auto;background:#0a66c2;color:#fff;font-weight:800;font-size:.78rem;border-radius:6px;padding:5px 9px;letter-spacing:.02em;flex:0 0 auto}
-  .mail-badge{margin-left:auto;background:var(--soft);color:var(--purple);font-weight:800;font-size:.78rem;border-radius:999px;padding:5px 10px;flex:0 0 auto}
-  .msg-to{padding:10px 16px 0;font-size:.9rem;color:var(--muted)}
-  .msg-to b{color:var(--ink)}
-  .msg-body{padding:12px 16px 16px;font-size:1rem;line-height:1.55}
-  .msg-body p+p{margin-top:10px}
-  .book-link{color:#0a66c2;font-weight:700;text-decoration:underline;word-break:break-all}
-  @media(prefers-color-scheme:dark){.book-link{color:#7db3e8}}
-  .mail-subj{padding:12px 16px 0;font-weight:800;font-size:1.05rem}
-  .reply-bubble{margin:14px 16px 0;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.98rem}
-  .reply-bubble b{display:block;font-size:.85rem;margin-bottom:4px}
-  .outreach-action{text-align:center;margin-top:16px}
-  .outreach-action .btn{width:100%;max-width:360px}
+  .email-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  @media(min-width:560px){.email-btns{flex-direction:row}}
+  .email-btns .btn{flex:1}
+  .book-link{color:var(--li);font-weight:700;text-decoration:underline;word-break:break-all}
+  /* Guide preview */
+  .guide{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .guide-page{display:none;padding:28px 22px;min-height:320px}
+  .guide-page.active{display:block}
+  .guide-page h3{font-size:1.3rem;margin-bottom:12px}
+  .guide-cover{text-align:center;padding-top:16px}
+  .guide-cover .free{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+  @media(prefers-color-scheme:dark){.guide-cover .free{color:#17122b}}
+  .guide-cover .gtitle{font-size:1.9rem;font-weight:800;line-height:1.2}
+  .guide-cover .gby{margin-top:12px;color:var(--muted)}
+  .guide-list{margin:0;padding-left:22px;display:grid;gap:10px;font-size:1.02rem}
+  .guide-tips{margin:0;padding-left:22px;display:grid;gap:12px;font-size:1.02rem}
+  .advisor-card{border:1.5px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .advisor-card .avatar{margin:0 auto 10px;width:52px;height:52px;font-size:1.3rem}
+  .advisor-card .an{font-weight:800;font-size:1.1rem}
+  .advisor-card .ar{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+  .advisor-card .ad-line{font-size:.95rem;margin-top:4px}
+  .guide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .dots{display:flex;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .dot.on{background:var(--purple)}
+  .btn-nav{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:inherit;min-height:48px;font-size:.98rem}
+  .btn-nav[disabled]{opacity:.4;cursor:not-allowed}
+  /* Timeline chips */
+  .timeline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tl-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;font-size:.95rem}
+  .tl-chip.sel{background:var(--purple);color:#fff;border-color:var(--purple)}
+  @media(prefers-color-scheme:dark){.tl-chip.sel{color:#17122b}}
+  .stop-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stop-note{display:none;margin-top:14px;background:var(--green-soft);color:var(--green);border-radius:10px;padding:12px 14px;font-weight:700;font-size:.95rem}
+  .stop-note.show{display:block}
+  /* Picker */
+  .picker{border:1px solid var(--line);border-radius:14px;padding:16px}
+  .picker .plabel{font-size:.85rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;font-size:.95rem}
+  .chip.sel{background:var(--purple);color:#fff;border-color:var(--purple)}
+  @media(prefers-color-scheme:dark){.chip.sel{color:#17122b}}
+  /* Calendar */
   .result-box{display:none;margin-top:18px}
   .result-box.show{display:block}
   .cal-confirm{border:1.5px solid var(--green);background:var(--green-soft);border-radius:14px;padding:16px;text-align:center}
@@ -197,460 +211,1017 @@
   .cal-event{background:var(--purple);color:#fff;border-radius:8px;padding:7px 6px;font-size:.74rem;line-height:1.3;text-align:center;font-weight:700}
   @media(prefers-color-scheme:dark){.cal-event{color:#17122b}}
   .cal-event b{display:block;font-size:.78rem}
-  .on-cal{text-align:center;font-weight:700;color:var(--purple);margin-top:14px;font-size:1rem}
+  .on-cal{text-align:center;font-weight:700;color:var(--purple);margin-top:14px;font-size:1.05rem}
   @media(prefers-color-scheme:dark){.on-cal{color:#ddd3ff}}
+  /* Prospects and LinkedIn */
+  .search-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .search-bar{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:.95rem;margin-bottom:12px}
+  .search-bar svg{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+  .prospect{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--ink);margin-bottom:10px}
+  .prospect:last-child{margin-bottom:0}
+  .prospect.sel{border-color:var(--purple);background:var(--soft)}
+  .prospect .pav{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+  .prospect .pn{font-weight:800;line-height:1.25}
+  .prospect .pr{font-size:.88rem;color:var(--muted);line-height:1.3}
+  .prospect .check{margin-left:auto;color:var(--green);font-weight:900;font-size:1.2rem;display:none;flex:0 0 auto}
+  .prospect.sel .check{display:block}
+  .msg-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.05)}
+  .msg-head{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .li-badge{margin-left:auto;background:#0a66c2;color:#fff;font-weight:800;font-size:.78rem;border-radius:6px;padding:5px 9px;letter-spacing:.02em;flex:0 0 auto}
+  .mail-badge{margin-left:auto;background:var(--soft);color:var(--purple);font-weight:800;font-size:.78rem;border-radius:999px;padding:5px 10px;flex:0 0 auto}
+  .msg-to{padding:10px 16px 0;font-size:.9rem;color:var(--muted)}
+  .msg-to b{color:var(--ink)}
+  .msg-body{padding:12px 16px 16px;font-size:1rem;line-height:1.55}
+  .msg-body p+p{margin-top:10px}
+  .mail-subj{padding:12px 16px 0;font-weight:800;font-size:1.05rem}
+  .chat{display:grid;gap:10px;padding:14px 16px 16px}
+  .bubble{border-radius:14px;padding:12px 14px;font-size:.98rem;max-width:88%;line-height:1.5}
+  .bubble.them{background:var(--soft);justify-self:start}
+  .bubble.me{background:var(--purple);color:#fff;justify-self:end}
+  @media(prefers-color-scheme:dark){.bubble.me{color:#17122b}}
+  .bubble b{display:block;font-size:.8rem;margin-bottom:3px}
+  .bubble .book-link{color:inherit}
+  .accepted-note{display:none;margin:14px 16px 0;background:var(--green-soft);color:var(--green);border-radius:10px;padding:12px 14px;font-weight:700;font-size:.95rem}
+  .accepted-note.show{display:block}
+  /* Criteria */
+  .criteria{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+  @media(min-width:560px){.criteria{grid-template-columns:repeat(3,1fr)}}
+  .criterion{background:var(--soft);border-radius:14px;padding:14px;text-align:center;font-weight:700;font-size:.98rem;line-height:1.35}
+  .criterion small{display:block;font-weight:600;color:var(--muted);margin-top:4px;font-size:.85rem}
+  .verified{color:var(--green);font-weight:900}
   /* End */
-  .end{padding:40px 0 56px}
-  .blocks{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:32px}
+  .end{padding:40px 0 56px;border-top:1px solid var(--line)}
+  .blocks{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:28px}
   @media(min-width:760px){.blocks{grid-template-columns:repeat(3,1fr)}}
   .block{background:var(--soft);border-radius:18px;padding:24px 20px;text-align:center;font-size:1.05rem;font-weight:600;line-height:1.45}
+  .block b{display:block;font-size:1.1rem;margin-bottom:6px}
   .cta{text-align:center}
-  .cta p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+  .compliance{text-align:center;color:var(--muted);font-size:.95rem;margin-top:20px;max-width:34em;margin-left:auto;margin-right:auto}
   footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
-<p class="label">Demo only. No real ad or email.</p>
+<p class="label">Demo only. No real ad, email or message is sent.</p>
 
 <header class="hero">
   <div class="wrap">
-    <h1>See how new leads become booked calls.</h1>
-    <p>Try it yourself. It takes one minute.</p>
-    <a class="btn" href="#demo">Start the demo</a>
+    <h1>See how new clients land on your calendar.</h1>
+    <p>Three systems, shown start to finish. Pick one and tap through it.</p>
+    <div class="personalise">
+      <label class="field"><span>Your firm name</span><span class="helper">It appears on the page, the ad, the guide, the messages and the emails.</span><input type="text" id="firmInput" value="ClearPath Financial" autocomplete="off"></label>
+      <label class="field"><span>Your free guide title</span><span class="helper">The guide your Facebook ad offers, for example: The 5-Year Retirement Checklist.</span><input type="text" id="guideInput" value="Retirement Planning Guide" autocomplete="off"></label>
+    </div>
   </div>
 </header>
 
-<div class="wrap steps-row">
-  <ol class="steps">
-    <li><span class="n">1</span><span class="t">Free guide ad</span></li>
-    <li class="arrow" aria-hidden="true">→</li>
-    <li><span class="n">2</span><span class="t">Lead form</span></li>
-    <li class="arrow" aria-hidden="true">→</li>
-    <li><span class="n">3</span><span class="t">Saved in sheet</span></li>
-    <li class="arrow" aria-hidden="true">→</li>
-    <li><span class="n">4</span><span class="t">Instant email</span></li>
-    <li class="arrow" aria-hidden="true">→</li>
-    <li><span class="n">5</span><span class="t">Follow-ups</span></li>
-  </ol>
+<div class="wrap">
+  <nav class="chapters" aria-label="Choose a demo">
+    <button type="button" class="chapter active" data-journey="fb">1. Facebook Lead System<small>Ad to booked meeting</small></button>
+    <button type="button" class="chapter" data-journey="li">2. LinkedIn Outreach<small>Full package</small></button>
+    <button type="button" class="chapter" data-journey="ce">3. Cold Email Outreach<small>Full package</small></button>
+  </nav>
 </div>
 
-<section class="demo" id="demo">
+<!-- ============ JOURNEY 1: FACEBOOK ============ -->
+<section class="journey" id="journey-fb">
   <div class="wrap">
-    <h2>Try it</h2>
-
-    <div class="howto">
-      <h3>What you need to do</h3>
-      <ol>
-        <li>Type your firm name and guide title below. Watch the ad change.</li>
-        <li>Tap Download on the ad. Fill the form like a new lead, then tap Submit.</li>
-        <li>See the lead in your sheet and the instant email.</li>
-        <li>Tap the Day buttons to see the 3 follow-up emails.</li>
-        <li>Tap Reply, Booked or Unsubscribe. Follow-ups stop at once.</li>
-      </ol>
-    </div>
-
-    <p class="status" id="explainer" aria-live="polite">Follow the 5 steps above. Start with your firm name.</p>
-
-    <div class="personalise">
-      <label class="field"><span>Your firm name</span><span class="helper">Your business name. It appears on the ad and in the emails.</span><input type="text" id="firmInput" value="ClearPath Financial" autocomplete="off"></label>
-      <label class="field"><span>Your free guide title</span><span class="helper">The guide your ad offers, for example: The 5-Year Retirement Checklist.</span><input type="text" id="guideInput" value="Retirement Planning Guide" autocomplete="off"></label>
-    </div>
-
-    <div class="grid">
+    <div class="journey-head">
       <div>
-        <p class="demo-ad-label">Demo ad</p>
-        <div class="ad">
-          <div class="ad-top">
-            <div class="avatar" id="adAvatar">C</div>
-            <div>
-              <div class="who" data-firm>ClearPath Financial</div>
-              <div class="fb-meta">Sponsored · <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3a15 15 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4zM5 8a8 8 0 0 1 4.3-3.3A15 15 0 0 0 8 8H5zm-1.9 5a8 8 0 0 1 0-2H8.3a17 17 0 0 0 0 2H3.1zm.9 3h3a15 15 0 0 0 1.3 3.3A8 8 0 0 1 4 16zm3 0h4v4a13 13 0 0 1-2.9-4H7zm6 4v-4h4.1a13 13 0 0 1-2.9 4H13zm2.7-.7A15 15 0 0 0 17 16h3a8 8 0 0 1-4.3 3.3zM15.7 13a17 17 0 0 0 0-2h4.2a8 8 0 0 1 0 2h-4.2zm-2.7-2v2H11v-2h2zm-2-1V6.6A15 15 0 0 1 13 6v4h-2z"/></svg></div>
-            </div>
-            <div class="fb-dots" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5z"/></svg>
-            </div>
-          </div>
-          <p class="ad-copy">Planning to retire in the next 5 years? Get our free guide: <span data-guide>Retirement Planning Guide</span>.</p>
-          <div class="cover">
-            <div class="book">
-              <span class="free">Free guide</span>
-              <div class="title" data-guide>Retirement Planning Guide</div>
-              <div class="by">From <span data-firm>ClearPath Financial</span></div>
-              <div class="dl">Download your copy ↓</div>
-            </div>
-          </div>
-          <div class="linkbar">
-            <div>
-              <div class="dom" id="adDomain">clearpathfinancial.com</div>
-              <div class="head">Download your free guide</div>
-              <div class="desc">Get the <span data-guide>Retirement Planning Guide</span> sent to your email.</div>
-            </div>
-            <button type="button" class="dl-btn" id="adDownloadBtn">Download</button>
-          </div>
-          <div class="fb-actions" aria-hidden="true">
-            <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12 3c1.5 0 2.5 1 2.5 2.5L14 11h5.5a2 2 0 0 1 2 2.4l-1 6A2 2 0 0 1 18.5 21H9"/><path d="M7 11H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>Like</span>
-            <span><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>Comment</span>
-            <span><svg viewBox="0 0 24 24"><path d="M13 5l8 6-8 6v-4C7 13 4.5 15.5 3 19c0-6 3.5-10 10-11V5z"/></svg>Share</span>
-          </div>
-          <form class="form" id="leadForm" novalidate>
-            <h3>Download the free guide</h3>
-            <div class="stack">
-              <label class="field"><span>Full name</span><input type="text" id="leadName" value="Sarah Mitchell" autocomplete="off"></label>
-              <label class="field"><span>Email</span><input type="email" id="leadEmail" value="sarah@example.com" autocomplete="off"></label>
-              <label class="field"><span>Phone</span><input type="tel" id="leadPhone" value="+1 555 010 2233" autocomplete="off"></label>
-              <button type="submit" class="btn btn-fb">Submit</button>
-            </div>
-            <div class="dup" id="dupWarning" role="alert"></div>
-          </form>
-        </div>
+        <span class="pkg-tag">Facebook lead system</span>
+        <h2>From ad click to booked meeting</h2>
       </div>
+      <button type="button" class="reset-link" id="resetFb">Reset</button>
+    </div>
+    <p class="journey-sub">Watch one prospect go from seeing your ad to sitting on your calendar.</p>
+    <div class="progress-wrap">
+      <p class="progress-text" id="prog-fb">Step 1 of 8</p>
+      <div class="progress-bar"><div class="progress-fill" id="fill-fb"></div></div>
+    </div>
 
-      <div class="stack-col">
-        <div class="panel">
-          <h3>See the follow-up emails</h3>
-          <p class="sub">In real life these send on their own. Here, tap a day to see each email.</p>
-          <p class="day">Today is <b id="dayDisplay">Day 0</b></p>
-          <button type="button" class="btn btn-small" id="advanceBtn">Day 2 follow-up</button>
-          <p class="progress" id="fuProgress">Follow-up 0 of 3 sent.</p>
-        </div>
-
-        <div class="panel">
-          <h3>What if the lead answers?</h3>
-          <p class="sub">Tap one. The follow-up emails stop right away.</p>
-          <div class="actions" style="margin-top:0">
-            <button type="button" class="btn btn-green btn-small" id="replyBtn" disabled>Lead replies</button>
-            <button type="button" class="btn btn-small" id="bookBtn" disabled>Lead books a call</button>
-            <button type="button" class="btn btn-red btn-small" id="unsubBtn" disabled>Lead unsubscribes</button>
+    <!-- FB Step 1: Business Page -->
+    <div class="step active" data-j="fb" data-step="1">
+      <div class="step-card">
+        <p class="instr">It starts with your Facebook Business Page.</p>
+        <div class="page-card">
+          <div class="page-cover"></div>
+          <div class="page-info">
+            <div class="page-avatar avatar-firm">C</div>
+            <div>
+              <div class="page-name" data-firm>ClearPath Financial</div>
+              <div class="page-meta">Financial Advisor · Business Page</div>
+            </div>
           </div>
+          <p class="page-stats">Helping clients plan with confidence. Message us any time.</p>
         </div>
-
-        <div class="panel">
-          <h3>Your sheet</h3>
-          <div class="sheet-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Emails</th><th>Next</th></tr></thead>
-              <tbody id="crmBody"></tbody>
-            </table>
-            <div class="empty" id="crmEmpty">No leads yet.</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Emails sent</h3>
-          <div id="outbox"><div class="empty">No emails yet.</div></div>
+        <p class="note">We set up your page and launch the ad for you. You approve everything first.</p>
+        <span class="badge-live" id="fbLiveBadge">Ad is live</span>
+        <div class="step-actions">
+          <button type="button" class="btn" id="fbLaunchBtn">Launch the ad</button>
         </div>
       </div>
     </div>
 
-    <div class="reset-row">
-      <button type="button" class="btn btn-ghost" id="resetBtn">Reset demo</button>
+    <!-- FB Step 2: The ad -->
+    <div class="step" data-j="fb" data-step="2">
+      <p class="instr" style="max-width:680px">A prospect sees your ad in her Facebook feed. Tap Download.</p>
+      <p class="demo-ad-label">Demo ad</p>
+      <div class="ad">
+        <div class="ad-top">
+          <div class="avatar avatar-firm">C</div>
+          <div>
+            <div class="who" data-firm>ClearPath Financial</div>
+            <div class="fb-meta">Sponsored · <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3a15 15 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4zM5 8a8 8 0 0 1 4.3-3.3A15 15 0 0 0 8 8H5zm-1.9 5a8 8 0 0 1 0-2H8.3a17 17 0 0 0 0 2H3.1zm.9 3h3a15 15 0 0 0 1.3 3.3A8 8 0 0 1 4 16zm3 0h4v4a13 13 0 0 1-2.9-4H7zm6 4v-4h4.1a13 13 0 0 1-2.9 4H13zm2.7-.7A15 15 0 0 0 17 16h3a8 8 0 0 1-4.3 3.3zM15.7 13a17 17 0 0 0 0-2h4.2a8 8 0 0 1 0 2h-4.2zm-2.7-2v2H11v-2h2zm-2-1V6.6A15 15 0 0 1 13 6v4h-2z"/></svg></div>
+          </div>
+          <div class="fb-dots" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5z"/></svg>
+          </div>
+        </div>
+        <p class="ad-copy">Planning ahead? Get our free guide: <span data-guide>Retirement Planning Guide</span>. Simple steps you can start today.</p>
+        <div class="cover">
+          <div class="book">
+            <span class="free">Free guide</span>
+            <div class="title" data-guide>Retirement Planning Guide</div>
+            <div class="by">From <span data-firm>ClearPath Financial</span></div>
+            <div class="dl">Download your copy ↓</div>
+          </div>
+        </div>
+        <div class="linkbar">
+          <div>
+            <div class="dom" data-domain>clearpathfinancial.com</div>
+            <div class="head">Download your free guide</div>
+            <div class="desc">Get the <span data-guide>Retirement Planning Guide</span> sent to your email.</div>
+          </div>
+          <button type="button" class="dl-btn" id="fbDownloadBtn">Download</button>
+        </div>
+        <div class="fb-actions" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12 3c1.5 0 2.5 1 2.5 2.5L14 11h5.5a2 2 0 0 1 2 2.4l-1 6A2 2 0 0 1 18.5 21H9"/><path d="M7 11H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>Like</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>Comment</span>
+          <span><svg viewBox="0 0 24 24"><path d="M13 5l8 6-8 6v-4C7 13 4.5 15.5 3 19c0-6 3.5-10 10-11V5z"/></svg>Share</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FB Step 3: Lead form -->
+    <div class="step" data-j="fb" data-step="3">
+      <div class="step-card">
+        <p class="instr">She taps Download and this short form opens. Fill it in like a new lead.</p>
+        <form class="lead-form" id="fbForm" novalidate>
+          <label class="field"><span>Full name</span><input type="text" id="fbName" value="Sarah Mitchell" autocomplete="off"></label>
+          <label class="field"><span>Email</span><input type="email" id="fbEmail" value="sarah@example.com" autocomplete="off"></label>
+          <label class="field"><span>Phone</span><input type="tel" id="fbPhone" value="+1 555 010 2233" autocomplete="off"></label>
+          <div class="form-error" id="fbFormError" role="alert"></div>
+          <button type="submit" class="btn btn-fb">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FB Step 4: CRM -->
+    <div class="step" data-j="fb" data-step="4">
+      <div class="step-card">
+        <p class="instr">Her details land straight in your CRM.</p>
+        <div class="sheet-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Source</th><th>Status</th></tr></thead>
+            <tbody id="fbCrmBody"></tbody>
+          </table>
+          <div class="empty" id="fbCrmEmpty">No leads yet.</div>
+        </div>
+        <p class="note">Every lead lands in your CRM with name, email and phone.</p>
+        <div class="step-actions">
+          <button type="button" class="btn" id="fbToEmailBtn">See the instant email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FB Step 5: Instant email -->
+    <div class="step" data-j="fb" data-step="5">
+      <div class="step-card">
+        <p class="instr">This email reaches her inbox right away. Tap one of the two buttons, like she would.</p>
+        <div class="email">
+          <span class="tag">Instant email</span>
+          <div class="subj">Your free <span data-guide>Retirement Planning Guide</span> is ready</div>
+          <div class="to">To: <span data-lead-email>sarah@example.com</span> · From: <span data-firm>ClearPath Financial</span></div>
+          <div class="body">Hi <span data-lead-first>Sarah</span>,
+
+Thanks for downloading the <span data-guide>Retirement Planning Guide</span>. Your copy is ready below.
+
+Want to talk it through? Book a free intro call with our team. Pick a time that suits you.</div>
+          <div class="email-btns">
+            <button type="button" class="btn btn-ghost" id="fbOpenGuideBtn">Open the free guide</button>
+            <button type="button" class="btn" id="fbEmailBookBtn">Book a meeting</button>
+          </div>
+        </div>
+        <p class="note">Most people open the guide first. Some book right away. Either way works.</p>
+      </div>
+    </div>
+
+    <!-- FB Step 6: Guide preview -->
+    <div class="step" data-j="fb" data-step="6">
+      <div class="step-card">
+        <p class="instr">This is the guide she opens. Flip through all 4 pages.</p>
+        <div class="guide" id="fbGuide">
+          <div class="guide-page guide-cover active" data-page="0">
+            <span class="free">Free guide</span>
+            <div class="gtitle" data-guide>Retirement Planning Guide</div>
+            <p class="gby">A free guide from <span data-firm>ClearPath Financial</span></p>
+          </div>
+          <div class="guide-page" data-page="1">
+            <h3>Inside this guide</h3>
+            <ol class="guide-list">
+              <li>Chapter 1: Where your money stands today</li>
+              <li>Chapter 2: The gaps most people miss</li>
+              <li>Chapter 3: Small steps that add up</li>
+              <li>Chapter 4: Your next 90 days</li>
+            </ol>
+          </div>
+          <div class="guide-page" data-page="2">
+            <h3>Three simple places to start</h3>
+            <ul class="guide-tips">
+              <li>List every account you own in one place, so nothing gets forgotten.</li>
+              <li>Check the names on your accounts once a year, and update them when life changes.</li>
+              <li>Write down one clear money goal for this year, and review it each quarter.</li>
+            </ul>
+          </div>
+          <div class="guide-page" data-page="3">
+            <h3>Questions? Talk to your advisor</h3>
+            <div class="advisor-card">
+              <div class="avatar avatar-firm">C</div>
+              <div class="an" data-firm>ClearPath Financial</div>
+              <div class="ar">Financial Advisor</div>
+              <p class="ad-line">Email: <span data-firm-email>hello@clearpathfinancial.com</span></p>
+              <p class="ad-line">Phone: +1 555 010 0000</p>
+              <div style="margin-top:14px"><span class="btn btn-small" style="cursor:default">Book your free intro call</span></div>
+              <p class="ad-line" style="margin-top:10px"><span class="book-link" data-cal-link>calendly.com/clearpathfinancial/intro-call</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="guide-nav">
+          <button type="button" class="btn-nav" id="fbGuideBack" disabled>Back</button>
+          <div class="dots" id="fbGuideDots" aria-hidden="true">
+            <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <button type="button" class="btn-nav" id="fbGuideNext">Next page</button>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" id="fbToFollowBtn">Next: the follow-up emails</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FB Step 7: Follow-ups -->
+    <div class="step" data-j="fb" data-step="7">
+      <div class="step-card">
+        <p class="instr">She did not reply yet. Tap a day to read each follow-up.</p>
+        <div class="timeline" id="fbFuChips">
+          <button type="button" class="tl-chip sel" data-fu="0">Day 2</button>
+          <button type="button" class="tl-chip" data-fu="1">Day 4</button>
+          <button type="button" class="tl-chip" data-fu="2">Day 6</button>
+        </div>
+        <div id="fbFuEmail"></div>
+        <p class="note">No reply? Three follow-ups go out automatically, one every two days. They stop the moment she replies, books, or unsubscribes. Try it:</p>
+        <div class="stop-row">
+          <button type="button" class="btn btn-green btn-small" data-fb-stop="Replied">She replies</button>
+          <button type="button" class="btn btn-small" data-fb-stop="Booked">She books</button>
+          <button type="button" class="btn btn-red btn-small" data-fb-stop="Unsubscribed">She unsubscribes</button>
+        </div>
+        <p class="stop-note" id="fbStopNote" role="status"></p>
+        <div class="crm-strip">
+          <span>CRM:</span><b data-lead-name>Sarah Mitchell</b><span>·</span><span>Status</span><span class="status-pill" data-crm-pill>New</span>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" id="fbToBookBtn">Next: she books a meeting</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FB Step 8: Booking -->
+    <div class="step" data-j="fb" data-step="8">
+      <div class="step-card">
+        <p class="instr">She taps the booking link in the email. This is the page she sees.</p>
+        <div id="fbPickerWrap">
+          <div class="picker" data-picker="fb">
+            <p class="plabel">Pick a day</p>
+            <div class="chip-row" data-days></div>
+            <p class="plabel">Pick a time</p>
+            <div class="chip-row" data-times></div>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn" data-confirm="fb">Confirm booking</button>
+          </div>
+        </div>
+        <div class="result-box show" id="fbResult">
+          <div class="cal-confirm">
+            <div class="check" aria-hidden="true">✓</div>
+            <div class="ct">Meeting booked</div>
+            <div style="font-weight:700;margin-top:2px">Intro Call with <span data-lead-name>Sarah Mitchell</span></div>
+            <div class="cs" data-conf-when>Thursday 10:00 AM · 30 minutes</div>
+          </div>
+          <div data-calendar="fb"></div>
+          <div class="crm-strip">
+            <span>CRM:</span><b data-lead-name>Sarah Mitchell</b><span>·</span><span>Status</span><span class="status-pill Booked">Booked</span>
+          </div>
+          <p class="on-cal">The meeting is now on your calendar.</p>
+          <div class="step-actions">
+            <button type="button" class="btn" data-next-journey="li">See LinkedIn outreach next</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="outreach" id="outreach">
+<!-- ============ JOURNEY 2: LINKEDIN ============ -->
+<section class="journey" id="journey-li" hidden>
   <div class="wrap">
-    <p class="pkg-label">Full package</p>
-    <h2>Two more ways meetings get booked</h2>
-    <p class="outreach-sub">We also reach your target clients directly.</p>
-    <p class="demo-only-small">Demo only. No real message or email.</p>
-
-    <div class="tabs" role="tablist" aria-label="Outreach type">
-      <button type="button" class="tab active" id="tabLinkedIn" role="tab" aria-selected="true">LinkedIn outreach</button>
-      <button type="button" class="tab" id="tabEmail" role="tab" aria-selected="false">Cold email outreach</button>
+    <div class="journey-head">
+      <div>
+        <span class="pkg-tag">Full package · LinkedIn outreach</span>
+        <h2>From profile visit to booked meeting</h2>
+      </div>
+      <button type="button" class="reset-link" id="resetLi">Reset</button>
+    </div>
+    <p class="journey-sub">Watch one LinkedIn user go from a connection request to a meeting on your calendar.</p>
+    <div class="progress-wrap">
+      <p class="progress-text" id="prog-li">Step 1 of 6</p>
+      <div class="progress-bar"><div class="progress-fill" id="fill-li"></div></div>
     </div>
 
-    <!-- LinkedIn path -->
-    <div class="outreach-panel" id="panelLinkedIn" role="tabpanel">
-      <div class="msg-card">
-        <div class="msg-head">
-          <div class="avatar" id="liAvatar">C</div>
-          <div>
-            <div class="who"><span data-firm>ClearPath Financial</span></div>
-            <div class="meta">Financial Advisor at <span data-firm>ClearPath Financial</span></div>
+    <!-- LI Step 1: Find target -->
+    <div class="step active" data-j="li" data-step="1">
+      <div class="step-card">
+        <p class="instr">First, we find your target clients on LinkedIn. Tap Sarah Mitchell.</p>
+        <div class="search-card">
+          <div class="search-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.5-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>Business owners near you</div>
+          <button type="button" class="prospect" data-prospect="sarah">
+            <span class="pav">SM</span>
+            <span><span class="pn">Sarah Mitchell</span><br><span class="pr">Business Owner, Mitchell Design Studio</span></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="prospect" data-prospect="david">
+            <span class="pav">DC</span>
+            <span><span class="pn">David Chen</span><br><span class="pr">Dentist, Bright Smiles Dental</span></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="prospect" data-prospect="maria">
+            <span class="pav">ML</span>
+            <span><span class="pn">Maria Lopez</span><br><span class="pr">Real Estate Broker, Lopez Realty</span></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <p class="note">We find your target clients on LinkedIn, by hand. No bots.</p>
+        <p class="note" id="liPickHint" style="display:none;color:var(--amber)">This demo follows Sarah Mitchell. Tap her row to continue.</p>
+        <div class="step-actions">
+          <button type="button" class="btn" id="liToInviteBtn" disabled>Send her an invitation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LI Step 2: Invitation -->
+    <div class="step" data-j="li" data-step="2">
+      <div class="step-card">
+        <p class="instr">Her profile, ready to connect. Tap Connect.</p>
+        <div class="msg-card">
+          <div class="msg-head">
+            <div class="avatar" style="background:var(--soft);color:var(--purple)">SM</div>
+            <div>
+              <div class="who">Sarah Mitchell</div>
+              <div class="meta">Business Owner at Mitchell Design Studio</div>
+            </div>
+            <span class="li-badge">in</span>
           </div>
-          <span class="li-badge">in</span>
+          <p class="accepted-note" id="liAcceptedNote">Sarah accepted your invitation.</p>
+          <div class="msg-body">
+            <p>Hi Sarah, I connect with local business owners here. Happy to connect.</p>
+            <p style="color:var(--muted);font-size:.92rem">Sent from <span data-firm>ClearPath Financial</span>, Financial Advisor</p>
+          </div>
         </div>
-        <p class="msg-to">To: <b>Sarah Mitchell, Business Owner</b></p>
-        <div class="msg-body">
-          <p>Hi Sarah, I help business owners plan their finances with confidence. Open to a short intro call this week? You can pick a time here: <span class="book-link cal-link">calendly.com/yourfirm/intro-call</span></p>
-        </div>
-        <div id="liReply" class="result-box" style="margin-top:0">
-          <div class="reply-bubble" style="margin-bottom:16px"><b>Sarah Mitchell</b>Sounds good. I just booked Thursday 10:00 AM.</div>
+        <span class="badge-live" id="liInviteBadge">Invitation sent</span>
+        <div class="step-actions">
+          <button type="button" class="btn" id="liConnectBtn">Connect</button>
         </div>
       </div>
-      <div class="outreach-action">
-        <button type="button" class="btn" id="liReplyBtn">Sarah replies</button>
+    </div>
+
+    <!-- LI Step 3: First message -->
+    <div class="step" data-j="li" data-step="3">
+      <div class="step-card">
+        <p class="instr">She accepted. Now a short first message. Helpful, no hard pitch, no booking link yet.</p>
+        <div class="msg-card">
+          <div class="msg-head">
+            <div class="avatar avatar-firm">C</div>
+            <div>
+              <div class="who" data-firm>ClearPath Financial</div>
+              <div class="meta">To: Sarah Mitchell</div>
+            </div>
+            <span class="li-badge">in</span>
+          </div>
+          <div class="chat">
+            <div class="bubble me"><b data-firm>ClearPath Financial</b>Hi Sarah, thanks for connecting. I help business owners keep their business and personal money in one clear plan. A lot of owners tell me the two get mixed up over time. Is that something you run into at Mitchell Design Studio?</div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" id="liToConvoBtn">See her reply</button>
+        </div>
       </div>
-      <div class="result-box" id="liResult">
-        <div class="cal-confirm">
+    </div>
+
+    <!-- LI Step 4: Conversation -->
+    <div class="step" data-j="li" data-step="4">
+      <div class="step-card">
+        <p class="instr">A real conversation starts. Tap the button to answer her and share your booking link.</p>
+        <div class="msg-card">
+          <div class="msg-head">
+            <div class="avatar" style="background:var(--soft);color:var(--purple)">SM</div>
+            <div>
+              <div class="who">Sarah Mitchell</div>
+              <div class="meta">Business Owner, Mitchell Design Studio</div>
+            </div>
+            <span class="li-badge">in</span>
+          </div>
+          <div class="chat">
+            <div class="bubble them"><b>Sarah Mitchell</b>Yes, honestly it is a bit mixed up. What would we cover on a call?</div>
+            <div id="liAnswerBlock" style="display:none;gap:10px">
+              <div class="bubble me"><b data-firm>ClearPath Financial</b>We look at where your money is now, what you want it to do, and any gaps in between. It is a free 30 minute call, and you get clear next steps either way.</div>
+              <div class="bubble me"><b data-firm>ClearPath Financial</b>Easier to talk it through. Pick a time that suits you: <span class="book-link" data-cal-link>calendly.com/clearpathfinancial/intro-call</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" id="liAnswerBtn">Answer and send the booking link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LI Step 5: Booking -->
+    <div class="step" data-j="li" data-step="5">
+      <div class="step-card">
+        <p class="instr">She taps the link and picks a time.</p>
+        <div id="liPickerWrap">
+          <div class="picker" data-picker="li">
+            <p class="plabel">Pick a day</p>
+            <div class="chip-row" data-days></div>
+            <p class="plabel">Pick a time</p>
+            <div class="chip-row" data-times></div>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn" data-confirm="li">Confirm booking</button>
+          </div>
+        </div>
+        <div class="result-box show" id="liResult">
+          <div class="cal-confirm">
+            <div class="check" aria-hidden="true">✓</div>
+            <div class="ct">Meeting booked</div>
+            <div style="font-weight:700;margin-top:2px">Intro Call with Sarah Mitchell</div>
+            <div class="cs" data-conf-when>Thursday 10:00 AM · 30 minutes</div>
+          </div>
+          <div data-calendar="li"></div>
+          <p class="on-cal">The meeting is now on your calendar.</p>
+          <div class="step-actions">
+            <button type="button" class="btn" id="liToCalBtn">See it on your calendar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LI Step 6: Calendar -->
+    <div class="step" data-j="li" data-step="6">
+      <div class="step-card">
+        <p class="instr">And here it is, on your calendar.</p>
+        <div class="cal-confirm" style="margin-bottom:16px">
           <div class="check" aria-hidden="true">✓</div>
           <div class="ct">Meeting booked</div>
           <div style="font-weight:700;margin-top:2px">Intro Call with Sarah Mitchell</div>
-          <div class="cs">Thursday 10:00 AM · 30 minutes</div>
+          <div class="cs" data-conf-when>Thursday 10:00 AM · 30 minutes</div>
         </div>
-        <div class="cal-wrap" aria-label="Advisor calendar, week view">
-          <div class="cal-title"><span data-firm>ClearPath Financial</span><span>Your calendar</span></div>
-          <div class="cal-grid">
-            <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div>
-            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
-            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
-            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
-            <div class="cal-cell"><div class="cal-time">10:00 AM</div><div class="cal-event"><b>Intro Call</b>Sarah Mitchell</div></div>
-            <div class="cal-cell"><div class="cal-time">10:00 AM</div></div>
-          </div>
-        </div>
+        <div data-calendar="li"></div>
         <p class="on-cal">The meeting is now on your calendar.</p>
+        <div class="step-actions">
+          <button type="button" class="btn" data-next-journey="ce">See cold email outreach next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY 3: COLD EMAIL ============ -->
+<section class="journey" id="journey-ce" hidden>
+  <div class="wrap">
+    <div class="journey-head">
+      <div>
+        <span class="pkg-tag">Full package · Cold email outreach</span>
+        <h2>From prospect list to booked meeting</h2>
+      </div>
+      <button type="button" class="reset-link" id="resetCe">Reset</button>
+    </div>
+    <p class="journey-sub">Watch one prospect go from a name on a list to a meeting on your calendar.</p>
+    <div class="progress-wrap">
+      <p class="progress-text" id="prog-ce">Step 1 of 6</p>
+      <div class="progress-bar"><div class="progress-fill" id="fill-ce"></div></div>
+    </div>
+
+    <!-- CE Step 1: Prospect list -->
+    <div class="step active" data-j="ce" data-step="1">
+      <div class="step-card">
+        <p class="instr">First, we build a targeted list of the people you want as clients.</p>
+        <div class="criteria">
+          <div class="criterion">Your target clients<small>The people you want to serve</small></div>
+          <div class="criterion">Your area<small>Local, so meetings are easy</small></div>
+          <div class="criterion">Verified business emails<small>Checked before anything sends</small></div>
+        </div>
+        <div class="sheet-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Company</th><th>Email</th><th>Verified</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Name">James Carter</td><td data-label="Role">Business Owner</td><td data-label="Company">Carter Logistics</td><td data-label="Email">james@carterlogistics.com</td><td data-label="Verified"><span class="verified">✓</span></td></tr>
+              <tr><td data-label="Name">Priya Nair</td><td data-label="Role">Clinic Owner</td><td data-label="Company">Nair Dental Care</td><td data-label="Email">priya@nairdental.com</td><td data-label="Verified"><span class="verified">✓</span></td></tr>
+              <tr><td data-label="Name">Tom Becker</td><td data-label="Role">Contractor</td><td data-label="Company">Becker Builders</td><td data-label="Email">tom@beckerbuilders.com</td><td data-label="Verified"><span class="verified">✓</span></td></tr>
+              <tr><td data-label="Name">Lisa Grant</td><td data-label="Role">Salon Owner</td><td data-label="Company">Grant Studio</td><td data-label="Email">lisa@grantstudio.com</td><td data-label="Verified"><span class="verified">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">We build a targeted list of people you want as clients.</p>
+        <div class="step-actions">
+          <button type="button" class="btn" id="ceToSeqBtn">See the email sequence</button>
+        </div>
       </div>
     </div>
 
-    <!-- Cold email path -->
-    <div class="outreach-panel" id="panelEmail" role="tabpanel" hidden>
-      <div class="msg-card">
-        <div class="msg-head">
-          <div class="avatar" id="emAvatar">C</div>
-          <div>
-            <div class="who"><span data-firm>ClearPath Financial</span></div>
-            <div class="meta">To: James Carter, Business Owner</div>
+    <!-- CE Step 2: Sequence overview -->
+    <div class="step" data-j="ce" data-step="2">
+      <div class="step-card">
+        <p class="instr">Four short emails, one every two days. Tap a day to preview each one.</p>
+        <div class="timeline" id="ceSeqChips">
+          <button type="button" class="tl-chip sel" data-ce="0">Day 0 · Email 1</button>
+          <button type="button" class="tl-chip" data-ce="1">Day 2 · Email 2</button>
+          <button type="button" class="tl-chip" data-ce="2">Day 4 · Email 3</button>
+          <button type="button" class="tl-chip" data-ce="3">Day 6 · Email 4</button>
+        </div>
+        <div id="ceSeqEmail"></div>
+        <p class="note">The sequence stops the moment someone replies or unsubscribes.</p>
+        <div class="step-actions">
+          <button type="button" class="btn" id="ceToReplyBtn">Next: James replies</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CE Step 3: James replies -->
+    <div class="step" data-j="ce" data-step="3">
+      <div class="step-card">
+        <p class="instr">James opens Email 2 and replies.</p>
+        <div id="ceOpenedEmail"></div>
+        <div class="msg-card" style="margin-top:14px">
+          <div class="chat">
+            <div class="bubble them"><b>James Carter</b>Interested. How does the intro call work?</div>
           </div>
-          <span class="mail-badge">Email</span>
         </div>
-        <div class="mail-subj">quick intro, James?</div>
-        <div class="msg-body">
-          <p>Hi James, I help business owners get clear on their finances. Open to a short intro call? Pick a time that suits you: <span class="book-link cal-link">calendly.com/yourfirm/intro-call</span></p>
-          <p>Thanks,<br><span data-firm>ClearPath Financial</span></p>
+        <div class="step-actions">
+          <button type="button" class="btn" id="ceToHandleBtn">See how the reply is handled</button>
         </div>
       </div>
-      <div class="outreach-action">
-        <button type="button" class="btn" id="emBookBtn">James books a meeting</button>
+    </div>
+
+    <!-- CE Step 4: Reply handled -->
+    <div class="step" data-j="ce" data-step="4">
+      <div class="step-card">
+        <p class="instr">A short, helpful answer goes back, with the booking link.</p>
+        <div class="email">
+          <span class="tag">Reply sent</span>
+          <div class="subj">Re: quick follow-up, James</div>
+          <div class="to">To: james@carterlogistics.com · From: <span data-firm>ClearPath Financial</span></div>
+          <div class="body">Hi James,
+
+Good question. It is a free 30 minute call. We look at your goals and where things stand now, and you leave with clear next steps either way.
+
+Pick a time that suits you: <span class="book-link" data-cal-link>calendly.com/clearpathfinancial/intro-call</span>
+
+Thanks,
+<span data-firm>ClearPath Financial</span></div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn" id="ceToBookBtn">James books a call</button>
+        </div>
       </div>
-      <div class="result-box" id="emResult">
-        <div class="cal-confirm">
+    </div>
+
+    <!-- CE Step 5: Booking -->
+    <div class="step" data-j="ce" data-step="5">
+      <div class="step-card">
+        <p class="instr">He taps the link and picks a time.</p>
+        <div id="cePickerWrap">
+          <div class="picker" data-picker="ce">
+            <p class="plabel">Pick a day</p>
+            <div class="chip-row" data-days></div>
+            <p class="plabel">Pick a time</p>
+            <div class="chip-row" data-times></div>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn" data-confirm="ce">Confirm booking</button>
+          </div>
+        </div>
+        <div class="result-box show" id="ceResult">
+          <div class="cal-confirm">
+            <div class="check" aria-hidden="true">✓</div>
+            <div class="ct">Meeting booked</div>
+            <div style="font-weight:700;margin-top:2px">Intro Call with James Carter</div>
+            <div class="cs" data-conf-when>Tuesday 2:00 PM · 30 minutes</div>
+          </div>
+          <div data-calendar="ce"></div>
+          <p class="on-cal">The meeting is now on your calendar.</p>
+          <div class="step-actions">
+            <button type="button" class="btn" id="ceToCalBtn">See it on your calendar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CE Step 6: Calendar -->
+    <div class="step" data-j="ce" data-step="6">
+      <div class="step-card">
+        <p class="instr">And here it is, on your calendar.</p>
+        <div class="cal-confirm" style="margin-bottom:16px">
           <div class="check" aria-hidden="true">✓</div>
           <div class="ct">Meeting booked</div>
           <div style="font-weight:700;margin-top:2px">Intro Call with James Carter</div>
-          <div class="cs">Tuesday 2:00 PM · 30 minutes</div>
+          <div class="cs" data-conf-when>Tuesday 2:00 PM · 30 minutes</div>
         </div>
-        <div class="cal-wrap" aria-label="Advisor calendar, week view">
-          <div class="cal-title"><span data-firm>ClearPath Financial</span><span>Your calendar</span></div>
-          <div class="cal-grid">
-            <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div>
-            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
-            <div class="cal-cell"><div class="cal-time">2:00 PM</div><div class="cal-event"><b>Intro Call</b>James Carter</div></div>
-            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
-            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
-            <div class="cal-cell"><div class="cal-time">2:00 PM</div></div>
-          </div>
-        </div>
+        <div data-calendar="ce"></div>
         <p class="on-cal">The meeting is now on your calendar.</p>
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" id="ceRestartBtn">Restart this journey</button>
+        </div>
       </div>
     </div>
-
   </div>
 </section>
 
 <section class="end">
   <div class="wrap">
     <div class="blocks">
-      <div class="block">You get: guide, ad, emails, sheet, report.</div>
-      <div class="block">You do: approve, call leads.</div>
-      <div class="block">Ad spend is paid to Meta. No appointment guarantee.</div>
+      <div class="block"><b>What we do</b>We build and run all three systems for you: the Facebook lead system, LinkedIn outreach and cold email outreach.</div>
+      <div class="block"><b>What you do</b>Approve everything before it goes live, then show up to your meetings.</div>
+      <div class="block"><b>Start here</b>Book a free call and see which system fits your practice.<div style="margin-top:14px"><a class="btn btn-small" href="https://cal.com/aronnomithu/advisor-discovery-call" target="_blank" rel="noopener">Book a free call</a></div></div>
     </div>
-    <div class="cta">
-      <a class="btn" href="https://cal.com/aronnomithu/advisor-discovery-call" target="_blank" rel="noopener">Book a free call</a>
-      <p>Questions? Reply to my email.</p>
-    </div>
+    <p class="compliance">You approve the guide, ad, messages and emails before anything goes live.</p>
   </div>
 </section>
 
-<footer><div class="wrap">Demo only. No real ad or email.</div></footer>
+<footer><div class="wrap">Demo only. No real ad, email or message is sent.</div></footer>
 
 <script>
 (function(){
-  var FOLLOWUP_DAYS=[2,4,6];
-  var day=0, leads={}, leadOrder=[], outbox=[], selectedEmail=null;
-  var firmInput=document.getElementById("firmInput"), guideInput=document.getElementById("guideInput");
-  var leadForm=document.getElementById("leadForm"), nameInput=document.getElementById("leadName"), emailInput=document.getElementById("leadEmail"), phoneInput=document.getElementById("leadPhone");
-  var dupWarning=document.getElementById("dupWarning"), explainer=document.getElementById("explainer"), dayDisplay=document.getElementById("dayDisplay");
-  var crmBody=document.getElementById("crmBody"), crmEmpty=document.getElementById("crmEmpty"), outboxEl=document.getElementById("outbox");
-  var replyBtn=document.getElementById("replyBtn"), bookBtn=document.getElementById("bookBtn"), unsubBtn=document.getElementById("unsubBtn");
-  var advanceBtn=document.getElementById("advanceBtn"), fuProgress=document.getElementById("fuProgress");
+  function $(id){return document.getElementById(id);}
+  function $all(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+  var firmInput=$("firmInput"), guideInput=$("guideInput");
   function firm(){var v=firmInput.value.trim(); return v?v:"Your Firm";}
   function guide(){var v=guideInput.value.trim(); return v?v:"Free Guide";}
+  function slug(){return firm().toLowerCase().replace(/[^a-z0-9]+/g,"")||"yourfirm";}
+  function calLink(){return "calendly.com/"+slug()+"/intro-call";}
   function firstName(n){var p=String(n||"").trim().split(/\s+/); return p[0]?p[0]:"there";}
-  function topic(){var g=guide().replace(/\s+guide$/i,"").trim(); return g?g.toLowerCase():"your plan";}
-  function buildEmail(step,lead){
-    var fn=firstName(lead.name), g=guide(), s="The team at "+firm();
-    if(step===0) return {subject:"Your free "+g, body:"Hi "+fn+",\n\nThanks for downloading the "+g+". You can get it here: Guide download link (demo)\n\nBook a short intro call here: Booking link (demo)\n\n"+s};
-    if(step===1) return {subject:"Did the guide help, "+fn+"?", body:"Hi "+fn+",\n\nJust checking the "+g+" reached you. Here is the link again: Guide download link (demo)\n\nBook a short call here: Booking link (demo)\n\n"+s};
-    if(step===2) return {subject:"One thing most people miss", body:"Hi "+fn+",\n\nOne thing the guide covers is how early small decisions change the final result. We can look at your numbers together: Booking link (demo)\n\n"+s};
-    return {subject:"Last note from me", body:"Hi "+fn+",\n\nLast note from me. If "+topic()+" comes up later, the guide is still yours: Guide download link (demo)\n\nIf you want a second opinion on your "+topic()+" plan, book here: Booking link (demo)\n\n"+s};
+
+  /* ---------- Navigation ---------- */
+  var totals={fb:8, li:6, ce:6};
+  var current={fb:1, li:1, ce:1};
+  function showStep(j,n){
+    current[j]=n;
+    $all('.step[data-j="'+j+'"]').forEach(function(s){
+      s.classList.toggle("active", parseInt(s.getAttribute("data-step"),10)===n);
+    });
+    $("prog-"+j).textContent="Step "+n+" of "+totals[j];
+    $("fill-"+j).style.width=Math.round(n/totals[j]*100)+"%";
+    var sec=$("journey-"+j);
+    if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
   }
-  function setStatus(t){explainer.textContent=t;}
-  function nextText(lead){
-    if(lead.status!=="Active") return "Stopped";
-    var idx=lead.emailsSent-1;
-    if(idx>=FOLLOWUP_DAYS.length) return "Done";
-    return "Day "+(lead.createdDay+FOLLOWUP_DAYS[idx]);
+  function showJourney(j){
+    ["fb","li","ce"].forEach(function(k){
+      $("journey-"+k).hidden = k!==j;
+    });
+    $all(".chapter").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-journey")===j);
+    });
+    var sec=$("journey-"+j);
+    if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
   }
-  function renderCRM(){
-    crmBody.innerHTML="";
-    if(!leadOrder.length){crmEmpty.style.display="block"; return;}
-    crmEmpty.style.display="none";
-    leadOrder.forEach(function(em){
-      var lead=leads[em], tr=document.createElement("tr");
-      [["Name",lead.name],["Email",lead.email],["Phone",lead.phone],["Status",null],["Emails",String(lead.emailsSent)],["Next",nextText(lead)]].forEach(function(pair){
-        var td=document.createElement("td"); td.setAttribute("data-label",pair[0]);
-        if(pair[0]==="Status"){var sp=document.createElement("span"); sp.className="status-pill "+lead.status; sp.textContent=lead.status; td.appendChild(sp);}
-        else td.textContent=pair[1];
-        tr.appendChild(td);
+  $all(".chapter").forEach(function(b){
+    b.addEventListener("click",function(){showJourney(b.getAttribute("data-journey"));});
+  });
+  $all("[data-next-journey]").forEach(function(b){
+    b.addEventListener("click",function(){showJourney(b.getAttribute("data-next-journey"));});
+  });
+
+  /* ---------- Calendar builder ---------- */
+  var DAYS=["Mon","Tue","Wed","Thu","Fri"];
+  var DAYS_FULL=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  function buildCalendar(j, dayIdx, time, person){
+    $all('[data-calendar="'+j+'"]').forEach(function(host){
+      host.innerHTML="";
+      var wrap=document.createElement("div"); wrap.className="cal-wrap"; wrap.style.marginTop="0";
+      var title=document.createElement("div"); title.className="cal-title";
+      var t1=document.createElement("span"); t1.style.color="var(--ink)"; t1.style.fontWeight="800"; t1.style.fontSize=".95rem"; t1.textContent=firm();
+      var t2=document.createElement("span"); t2.textContent="Your calendar";
+      title.appendChild(t1); title.appendChild(t2); wrap.appendChild(title);
+      var grid=document.createElement("div"); grid.className="cal-grid";
+      DAYS.forEach(function(d){var c=document.createElement("div"); c.className="cal-dow"; c.textContent=d; grid.appendChild(c);});
+      DAYS.forEach(function(d,i){
+        var cell=document.createElement("div"); cell.className="cal-cell";
+        var tm=document.createElement("div"); tm.className="cal-time"; tm.textContent=time; cell.appendChild(tm);
+        if(i===dayIdx){
+          var ev=document.createElement("div"); ev.className="cal-event";
+          var b=document.createElement("b"); b.textContent="Intro Call";
+          ev.appendChild(b); ev.appendChild(document.createTextNode(person));
+          cell.appendChild(ev);
+        }
+        grid.appendChild(cell);
       });
-      crmBody.appendChild(tr);
+      wrap.appendChild(grid); host.appendChild(wrap);
     });
   }
-  function renderOutbox(){
-    outboxEl.innerHTML="";
-    if(!outbox.length){var e=document.createElement("div"); e.className="empty"; e.textContent="No emails yet."; outboxEl.appendChild(e); return;}
-    outbox.forEach(function(mail){
-      var card=document.createElement("div"); card.className="email";
-      var tag=document.createElement("span"); tag.className="tag"; tag.textContent=mail.step===0?"Instant email":"Follow-up "+mail.step+" of "+FOLLOWUP_DAYS.length+" · Day "+mail.day;
-      var subj=document.createElement("div"); subj.className="subj"; subj.textContent=mail.subject;
-      var to=document.createElement("div"); to.className="to"; to.textContent="To: "+mail.to+" · From: "+firm();
-      var body=document.createElement("div"); body.className="body"; body.textContent=mail.body;
-      card.appendChild(tag); card.appendChild(subj); card.appendChild(to); card.appendChild(body);
-      outboxEl.appendChild(card);
+
+  /* ---------- Pickers ---------- */
+  var TIMES=["9:00 AM","10:00 AM","11:00 AM","2:00 PM","3:00 PM"];
+  var pick={fb:{day:3,time:"10:00 AM"}, li:{day:3,time:"10:00 AM"}, ce:{day:1,time:"2:00 PM"}};
+  var pickDefault={fb:{day:3,time:"10:00 AM"}, li:{day:3,time:"10:00 AM"}, ce:{day:1,time:"2:00 PM"}};
+  function renderPicker(j){
+    var box=document.querySelector('[data-picker="'+j+'"]');
+    if(!box) return;
+    var daysEl=box.querySelector("[data-days]"), timesEl=box.querySelector("[data-times]");
+    daysEl.innerHTML=""; timesEl.innerHTML="";
+    DAYS.forEach(function(d,i){
+      var c=document.createElement("button"); c.type="button"; c.className="chip"+(pick[j].day===i?" sel":""); c.textContent=d;
+      c.addEventListener("click",function(){pick[j].day=i; renderPicker(j);});
+      daysEl.appendChild(c);
+    });
+    TIMES.forEach(function(t){
+      var c=document.createElement("button"); c.type="button"; c.className="chip"+(pick[j].time===t?" sel":""); c.textContent=t;
+      c.addEventListener("click",function(){pick[j].time=t; renderPicker(j);});
+      timesEl.appendChild(c);
     });
   }
-  function selectedLead(){
-    if(selectedEmail&&leads[selectedEmail]) return leads[selectedEmail];
-    if(leadOrder.length) return leads[leadOrder[leadOrder.length-1]];
-    return null;
+  function whenText(j){return DAYS_FULL[pick[j].day]+" "+pick[j].time+" · 30 minutes";}
+  function confirmBooking(j, person){
+    var wrap=$(j+"PickerWrap"); if(wrap) wrap.style.display="none";
+    var res=$(j+"Result"); if(res) res.classList.add("show");
+    var sec=$("journey-"+j);
+    $all("[data-conf-when]",sec).forEach(function(el){el.textContent=whenText(j);});
+    buildCalendar(j, pick[j].day, pick[j].time, person);
   }
-  function refresh(){
-    dayDisplay.textContent="Day "+day;
-    renderCRM(); renderOutbox();
-    var lead=selectedLead(), active=!!lead&&lead.status==="Active";
-    replyBtn.disabled=!active; bookBtn.disabled=!active; unsubBtn.disabled=!active;
-    var sentCount=lead?Math.max(0,Math.min(lead.emailsSent-1,FOLLOWUP_DAYS.length)):0;
-    fuProgress.textContent="Follow-up "+sentCount+" of "+FOLLOWUP_DAYS.length+" sent.";
-    if(lead&&lead.status==="Active"){
-      var idx=lead.emailsSent-1;
-      advanceBtn.textContent=idx<FOLLOWUP_DAYS.length?("Day "+(lead.createdDay+FOLLOWUP_DAYS[idx])+" follow-up"):"All follow-ups sent";
-      advanceBtn.disabled=idx>=FOLLOWUP_DAYS.length;
-    } else if(lead&&lead.status==="Completed"){
-      advanceBtn.textContent="All follow-ups sent"; advanceBtn.disabled=true;
-    } else if(lead){
-      advanceBtn.textContent="Follow-ups stopped"; advanceBtn.disabled=true;
-    } else {
-      advanceBtn.textContent="Day 2 follow-up"; advanceBtn.disabled=false;
-    }
+
+  /* ---------- Email card renderer ---------- */
+  function renderEmailCard(host, tag, subject, toText, bodyText){
+    host.innerHTML="";
+    var card=document.createElement("div"); card.className="email";
+    var tg=document.createElement("span"); tg.className="tag"; tg.textContent=tag;
+    var sj=document.createElement("div"); sj.className="subj"; sj.textContent=subject;
+    var to=document.createElement("div"); to.className="to"; to.textContent=toText;
+    var bd=document.createElement("div"); bd.className="body"; bd.textContent=bodyText;
+    card.appendChild(tg); card.appendChild(sj); card.appendChild(to); card.appendChild(bd);
+    host.appendChild(card);
   }
-  function sendEmail(lead,step,onDay){
-    var mail=buildEmail(step,lead); mail.to=lead.email; mail.step=step; mail.day=onDay;
-    outbox.push(mail); lead.emailsSent+=1;
-    if(step>=FOLLOWUP_DAYS.length) lead.status="Completed";
-  }
+
+  /* ---------- Personalisation ---------- */
+  var lead={name:"Sarah Mitchell", email:"sarah@example.com", phone:"+1 555 010 2233", status:"New"};
   function sync(){
-    document.querySelectorAll("[data-firm]").forEach(function(el){el.textContent=firm();});
-    document.querySelectorAll("[data-guide]").forEach(function(el){el.textContent=guide();});
+    $all("[data-firm]").forEach(function(el){el.textContent=firm();});
+    $all("[data-guide]").forEach(function(el){el.textContent=guide();});
     var initial=firm().charAt(0).toUpperCase()||"A";
-    document.getElementById("adAvatar").textContent=initial;
-    var liAv=document.getElementById("liAvatar"); if(liAv) liAv.textContent=initial;
-    var emAv=document.getElementById("emAvatar"); if(emAv) emAv.textContent=initial;
-    var slug=firm().toLowerCase().replace(/[^a-z0-9]+/g,"");
-    document.getElementById("adDomain").textContent=(slug?slug:"yourfirm")+".com";
-    document.querySelectorAll(".cal-link").forEach(function(el){el.textContent="calendly.com/"+(slug?slug:"yourfirm")+"/intro-call";});
-    renderOutbox();
+    $all(".avatar-firm").forEach(function(el){el.textContent=initial;});
+    $all("[data-domain]").forEach(function(el){el.textContent=slug()+".com";});
+    $all("[data-firm-email]").forEach(function(el){el.textContent="hello@"+slug()+".com";});
+    $all("[data-cal-link]").forEach(function(el){el.textContent=calLink();});
+    $all("[data-lead-name]").forEach(function(el){el.textContent=lead.name;});
+    $all("[data-lead-first]").forEach(function(el){el.textContent=firstName(lead.name);});
+    $all("[data-lead-email]").forEach(function(el){el.textContent=lead.email;});
+    renderFuEmail(fuIndex);
+    renderCeEmail(ceIndex);
+    renderCeOpened();
   }
-  /* Outreach tabs and booking flow */
-  var tabLinkedIn=document.getElementById("tabLinkedIn"), tabEmail=document.getElementById("tabEmail");
-  var panelLinkedIn=document.getElementById("panelLinkedIn"), panelEmail=document.getElementById("panelEmail");
-  var liReplyBtn=document.getElementById("liReplyBtn"), liReply=document.getElementById("liReply"), liResult=document.getElementById("liResult");
-  var emBookBtn=document.getElementById("emBookBtn"), emResult=document.getElementById("emResult");
-  function showTab(which){
-    var isLi=which==="li";
-    tabLinkedIn.classList.toggle("active",isLi); tabLinkedIn.setAttribute("aria-selected",isLi?"true":"false");
-    tabEmail.classList.toggle("active",!isLi); tabEmail.setAttribute("aria-selected",!isLi?"true":"false");
-    panelLinkedIn.hidden=!isLi; panelEmail.hidden=isLi;
-  }
-  if(tabLinkedIn) tabLinkedIn.addEventListener("click",function(){showTab("li");});
-  if(tabEmail) tabEmail.addEventListener("click",function(){showTab("email");});
-  if(liReplyBtn) liReplyBtn.addEventListener("click",function(){
-    liReply.classList.add("show"); liResult.classList.add("show");
-    liReplyBtn.textContent="Booked on your calendar"; liReplyBtn.disabled=true;
-  });
-  if(emBookBtn) emBookBtn.addEventListener("click",function(){
-    emResult.classList.add("show");
-    emBookBtn.textContent="Booked on your calendar"; emBookBtn.disabled=true;
-  });
-  function resetOutreach(){
-    if(liReply) liReply.classList.remove("show");
-    if(liResult) liResult.classList.remove("show");
-    if(emResult) emResult.classList.remove("show");
-    if(liReplyBtn){liReplyBtn.disabled=false; liReplyBtn.textContent="Sarah replies";}
-    if(emBookBtn){emBookBtn.disabled=false; emBookBtn.textContent="James books a meeting";}
-    showTab("li");
-  }
-  document.getElementById("adDownloadBtn").addEventListener("click",function(){
-    leadForm.classList.add("show");
-    setStatus("Fill the form like a new lead, then tap Submit.");
-    nameInput.focus();
-  });
-  firmInput.addEventListener("input",sync); guideInput.addEventListener("input",sync);
-  leadForm.addEventListener("submit",function(e){
-    e.preventDefault(); dupWarning.className="dup"; dupWarning.textContent="";
-    var name=nameInput.value.trim(), email=emailInput.value.trim().toLowerCase(), phone=phoneInput.value.trim();
-    if(!name||!email||!phone){setStatus("Fill in name, email and phone."); return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setStatus("Check the email address."); return;}
-    if(leads[email]){
-      dupWarning.textContent="Already in the sheet. No second row added.";
-      dupWarning.className="dup show";
-      selectedEmail=email; setStatus("Already in the sheet. No second row added."); refresh(); return;
+  firmInput.addEventListener("input",sync);
+  guideInput.addEventListener("input",sync);
+
+  /* ============ JOURNEY 1: FACEBOOK ============ */
+  var launched=false, fuIndex=0;
+  $("fbLaunchBtn").addEventListener("click",function(){
+    if(!launched){
+      launched=true;
+      $("fbLiveBadge").classList.add("show");
+      this.textContent="See the ad in her feed";
+    } else {
+      showStep("fb",2);
     }
-    var lead={name:name,email:email,phone:phone,status:"Active",emailsSent:0,createdDay:day};
-    leads[email]=lead; leadOrder.push(email); selectedEmail=email;
-    sendEmail(lead,0,day);
-    setStatus("Lead saved. Email sent with guide and booking link.");
-    refresh();
   });
-  document.getElementById("advanceBtn").addEventListener("click",function(){
-    day+=2; var sent=[];
-    leadOrder.forEach(function(em){
-      var lead=leads[em];
-      while(lead.status==="Active"){
-        var idx=lead.emailsSent-1; if(idx>=FOLLOWUP_DAYS.length) break;
-        var due=lead.createdDay+FOLLOWUP_DAYS[idx]; if(due>day) break;
-        var step=lead.emailsSent; sendEmail(lead,step,day); sent.push(step);
-      }
+  $("fbDownloadBtn").addEventListener("click",function(){showStep("fb",3);});
+
+  function renderCRM(){
+    var body=$("fbCrmBody"); body.innerHTML="";
+    var has=lead.submitted;
+    $("fbCrmEmpty").style.display=has?"none":"block";
+    if(!has) return;
+    var tr=document.createElement("tr");
+    [["Name",lead.name],["Email",lead.email],["Phone",lead.phone],["Source","Facebook Ad"],["Status",null]].forEach(function(pair){
+      var td=document.createElement("td"); td.setAttribute("data-label",pair[0]);
+      if(pair[0]==="Status"){
+        var sp=document.createElement("span"); sp.className="status-pill "+lead.status; sp.textContent=lead.status; td.appendChild(sp);
+      } else td.textContent=pair[1];
+      tr.appendChild(td);
     });
-    if(!leadOrder.length) setStatus("Submit the form first.");
-    else if(sent.length===1) setStatus("Follow-up "+sent[0]+" of "+FOLLOWUP_DAYS.length+" sent.");
-    else if(sent.length>1) setStatus(sent.length+" follow-ups sent.");
-    else {
-      var lead=selectedLead();
-      if(lead&&lead.status==="Completed") setStatus("All follow-ups sent. Done.");
-      else if(lead&&lead.status!=="Active") setStatus("Follow-ups stopped.");
-      else setStatus("No email due yet.");
-    }
-    refresh();
-  });
-  function stop(status){
-    var lead=selectedLead(); if(!lead||lead.status!=="Active") return;
-    lead.status=status; setStatus("Follow-ups stopped."); refresh();
+    body.appendChild(tr);
+    $all("[data-crm-pill]").forEach(function(p){p.textContent=lead.status; p.className="status-pill "+lead.status;});
   }
-  replyBtn.addEventListener("click",function(){stop("Replied");});
-  bookBtn.addEventListener("click",function(){stop("Booked");});
-  unsubBtn.addEventListener("click",function(){stop("Unsubscribed");});
-  document.getElementById("resetBtn").addEventListener("click",function(){
-    day=0; leads={}; leadOrder=[]; outbox=[]; selectedEmail=null;
-    dupWarning.className="dup"; dupWarning.textContent="";
-    nameInput.value="Sarah Mitchell"; emailInput.value="sarah@example.com"; phoneInput.value="+1 555 010 2233";
-    leadForm.classList.remove("show");
-    resetOutreach();
-    setStatus("Follow the 5 steps above. Start with your firm name."); refresh();
+  $("fbForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("fbName").value.trim(), email=$("fbEmail").value.trim().toLowerCase(), phone=$("fbPhone").value.trim();
+    var err=$("fbFormError");
+    if(!name||!email||!phone){err.textContent="Fill in name, email and phone."; err.classList.add("show"); return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Check the email address."; err.classList.add("show"); return;}
+    err.classList.remove("show");
+    lead={name:name, email:email, phone:phone, status:"New", submitted:true};
+    sync(); renderCRM();
+    showStep("fb",4);
   });
-  sync(); refresh();
+  $("fbToEmailBtn").addEventListener("click",function(){showStep("fb",5);});
+  $("fbOpenGuideBtn").addEventListener("click",function(){showStep("fb",6);});
+  $("fbEmailBookBtn").addEventListener("click",function(){showStep("fb",8);});
+
+  /* Guide flipping */
+  var guidePage=0;
+  var guidePages=$all("#fbGuide .guide-page"), guideDots=$all("#fbGuideDots .dot");
+  function renderGuide(){
+    guidePages.forEach(function(p,i){p.classList.toggle("active", i===guidePage);});
+    guideDots.forEach(function(d,i){d.classList.toggle("on", i===guidePage);});
+    $("fbGuideBack").disabled = guidePage===0;
+    $("fbGuideNext").disabled = guidePage===guidePages.length-1;
+    $("fbGuideNext").textContent = guidePage===guidePages.length-1 ? "Last page" : "Next page";
+  }
+  $("fbGuideBack").addEventListener("click",function(){if(guidePage>0){guidePage--; renderGuide();}});
+  $("fbGuideNext").addEventListener("click",function(){if(guidePage<guidePages.length-1){guidePage++; renderGuide();}});
+  $("fbToFollowBtn").addEventListener("click",function(){showStep("fb",7);});
+
+  /* Follow-ups */
+  function fuEmail(i){
+    var fn=firstName(lead.name), g=guide(), f=firm(), cal=calLink();
+    if(i===0) return {tag:"Follow-up 1 of 3 · Day 2", subject:"Did the guide help, "+fn+"?", body:"Hi "+fn+",\n\nJust checking the "+g+" reached you. Here is the link again: Guide download link (demo)\n\nWhen you are ready, book a free intro call here: "+cal+"\n\nThe team at "+f};
+    if(i===1) return {tag:"Follow-up 2 of 3 · Day 4", subject:"One thing most people miss", body:"Hi "+fn+",\n\nOne thing the guide covers is how early, small decisions change the final result. We can look at your numbers together on a short call.\n\nBook here: "+cal+"\n\nThe team at "+f};
+    return {tag:"Follow-up 3 of 3 · Day 6", subject:"Last note from me", body:"Hi "+fn+",\n\nLast note from me. The "+g+" is yours to keep either way.\n\nIf you would like a second opinion on your plan, book a free intro call here: "+cal+"\n\nThe team at "+f};
+  }
+  function renderFuEmail(i){
+    var m=fuEmail(i);
+    renderEmailCard($("fbFuEmail"), m.tag, m.subject, "To: "+lead.email+" · From: "+firm(), m.body);
+  }
+  $all("#fbFuChips .tl-chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      fuIndex=parseInt(chip.getAttribute("data-fu"),10);
+      $all("#fbFuChips .tl-chip").forEach(function(c){c.classList.toggle("sel", c===chip);});
+      renderFuEmail(fuIndex);
+      if(lead.submitted && lead.status==="New"){lead.status="Follow-up sent"; renderCRM();}
+    });
+  });
+  $all("[data-fb-stop]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var st=btn.getAttribute("data-fb-stop");
+      if(lead.submitted){lead.status=st; renderCRM();}
+      var note=$("fbStopNote");
+      var msg = st==="Replied" ? "Sequence stopped. She replied, so no more follow-ups will send." :
+                st==="Booked" ? "Sequence stopped. She booked, so no more follow-ups will send." :
+                "Sequence stopped. She unsubscribed, so no more emails will send.";
+      note.textContent=msg; note.classList.add("show");
+    });
+  });
+  $("fbToBookBtn").addEventListener("click",function(){showStep("fb",8);});
+  $all('[data-confirm="fb"]').forEach(function(b){
+    b.addEventListener("click",function(){
+      if(lead.submitted){lead.status="Booked"; renderCRM();}
+      confirmBooking("fb", lead.name);
+    });
+  });
+  $("resetFb").addEventListener("click",function(){
+    launched=false;
+    $("fbLiveBadge").classList.remove("show");
+    var lb=$("fbLaunchBtn"); lb.textContent="Launch the ad";
+    lead={name:"Sarah Mitchell", email:"sarah@example.com", phone:"+1 555 010 2233", status:"New"};
+    $("fbName").value="Sarah Mitchell"; $("fbEmail").value="sarah@example.com"; $("fbPhone").value="+1 555 010 2233";
+    $("fbFormError").classList.remove("show");
+    guidePage=0; renderGuide();
+    fuIndex=0;
+    $all("#fbFuChips .tl-chip").forEach(function(c,i){c.classList.toggle("sel", i===0);});
+    $("fbStopNote").classList.remove("show");
+    pick.fb={day:pickDefault.fb.day, time:pickDefault.fb.time}; renderPicker("fb");
+    $("fbPickerWrap").style.display="block"; $("fbResult").classList.add("show");
+    buildCalendar("fb", pickDefault.fb.day, pickDefault.fb.time, "Sarah Mitchell");
+    sync(); renderCRM();
+    showStep("fb",1);
+  });
+
+  /* ============ JOURNEY 2: LINKEDIN ============ */
+  var liPicked=false, liConnected=false, liAnswered=false;
+  $all(".prospect").forEach(function(row){
+    row.addEventListener("click",function(){
+      if(row.getAttribute("data-prospect")!=="sarah"){
+        $("liPickHint").style.display="block";
+        return;
+      }
+      $("liPickHint").style.display="none";
+      $all(".prospect").forEach(function(r){r.classList.remove("sel");});
+      row.classList.add("sel");
+      liPicked=true;
+      $("liToInviteBtn").disabled=false;
+    });
+  });
+  $("liToInviteBtn").addEventListener("click",function(){showStep("li",2);});
+  $("liConnectBtn").addEventListener("click",function(){
+    if(!liConnected){
+      liConnected=true;
+      $("liInviteBadge").classList.add("show");
+      $("liAcceptedNote").classList.add("show");
+      this.textContent="Write the first message";
+    } else {
+      showStep("li",3);
+    }
+  });
+  $("liToConvoBtn").addEventListener("click",function(){showStep("li",4);});
+  $("liAnswerBtn").addEventListener("click",function(){
+    if(!liAnswered){
+      liAnswered=true;
+      var blk=$("liAnswerBlock"); blk.style.display="grid";
+      this.textContent="She books a call";
+    } else {
+      showStep("li",5);
+    }
+  });
+  $all('[data-confirm="li"]').forEach(function(b){
+    b.addEventListener("click",function(){confirmBooking("li","Sarah Mitchell");});
+  });
+  $("liToCalBtn").addEventListener("click",function(){showStep("li",6);});
+  $("resetLi").addEventListener("click",function(){
+    liPicked=false; liConnected=false; liAnswered=false;
+    $("liPickHint").style.display="none";
+    $all(".prospect").forEach(function(r){r.classList.remove("sel");});
+    $("liToInviteBtn").disabled=true;
+    $("liInviteBadge").classList.remove("show");
+    $("liAcceptedNote").classList.remove("show");
+    $("liConnectBtn").textContent="Connect";
+    $("liAnswerBlock").style.display="none";
+    $("liAnswerBtn").textContent="Answer and send the booking link";
+    pick.li={day:pickDefault.li.day, time:pickDefault.li.time}; renderPicker("li");
+    $("liPickerWrap").style.display="block"; $("liResult").classList.add("show");
+    buildCalendar("li", pickDefault.li.day, pickDefault.li.time, "Sarah Mitchell");
+    showStep("li",1);
+  });
+
+  /* ============ JOURNEY 3: COLD EMAIL ============ */
+  var ceIndex=0;
+  function ceEmail(i){
+    var f=firm(), cal=calLink();
+    if(i===0) return {tag:"Email 1 of 4 · Day 0", subject:"a quick intro, James", body:"Hi James,\n\nI help business owners get clear on their finances and plan what comes next.\n\nOpen to a free 30 minute intro call? Pick a time here: "+cal+"\n\nThanks,\n"+f};
+    if(i===1) return {tag:"Email 2 of 4 · Day 2", subject:"Re: a quick intro, James", body:"Hi James,\n\nJust floating this back up. The intro call is free, 30 minutes, and there is no obligation either way.\n\nPick a time here: "+cal+"\n\nThanks,\n"+f};
+    if(i===2) return {tag:"Email 3 of 4 · Day 4", subject:"one idea for Carter Logistics", body:"Hi James,\n\nOne thing I see often with growing companies: business and personal money slowly mix together, and planning gets harder than it needs to be.\n\nHappy to talk it through on a short call: "+cal+"\n\nThanks,\n"+f};
+    return {tag:"Email 4 of 4 · Day 6", subject:"last note, James", body:"Hi James,\n\nLast note from me. If planning your finances comes up later this year, my door is open.\n\nYou can book any time here: "+cal+"\n\nThanks,\n"+f};
+  }
+  function renderCeEmail(i){
+    var m=ceEmail(i);
+    renderEmailCard($("ceSeqEmail"), m.tag, m.subject, "To: james@carterlogistics.com · From: "+firm(), m.body);
+  }
+  function renderCeOpened(){
+    var m=ceEmail(1);
+    renderEmailCard($("ceOpenedEmail"), "Email 2 · Opened by James", m.subject, "To: james@carterlogistics.com · From: "+firm(), m.body);
+  }
+  $all("#ceSeqChips .tl-chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      ceIndex=parseInt(chip.getAttribute("data-ce"),10);
+      $all("#ceSeqChips .tl-chip").forEach(function(c){c.classList.toggle("sel", c===chip);});
+      renderCeEmail(ceIndex);
+    });
+  });
+  $("ceToSeqBtn").addEventListener("click",function(){showStep("ce",2);});
+  $("ceToReplyBtn").addEventListener("click",function(){showStep("ce",3);});
+  $("ceToHandleBtn").addEventListener("click",function(){showStep("ce",4);});
+  $("ceToBookBtn").addEventListener("click",function(){showStep("ce",5);});
+  $all('[data-confirm="ce"]').forEach(function(b){
+    b.addEventListener("click",function(){confirmBooking("ce","James Carter");});
+  });
+  $("ceToCalBtn").addEventListener("click",function(){showStep("ce",6);});
+  function resetCe(){
+    ceIndex=0;
+    $all("#ceSeqChips .tl-chip").forEach(function(c,i){c.classList.toggle("sel", i===0);});
+    pick.ce={day:pickDefault.ce.day, time:pickDefault.ce.time}; renderPicker("ce");
+    $("cePickerWrap").style.display="block"; $("ceResult").classList.add("show");
+    buildCalendar("ce", pickDefault.ce.day, pickDefault.ce.time, "James Carter");
+    renderCeEmail(0); renderCeOpened();
+    showStep("ce",1);
+  }
+  $("resetCe").addEventListener("click",resetCe);
+  $("ceRestartBtn").addEventListener("click",resetCe);
+
+  /* ---------- Init ---------- */
+  renderPicker("fb"); renderPicker("li"); renderPicker("ce");
+  renderGuide(); renderCRM();
+  buildCalendar("fb", pickDefault.fb.day, pickDefault.fb.time, lead.name);
+  buildCalendar("li", pickDefault.li.day, pickDefault.li.time, "Sarah Mitchell");
+  buildCalendar("ce", pickDefault.ce.day, pickDefault.ce.time, "James Carter");
+  ["fb","li","ce"].forEach(function(j){
+    $("prog-"+j).textContent="Step 1 of "+totals[j];
+    $("fill-"+j).style.width=Math.round(1/totals[j]*100)+"%";
+  });
+  sync();
 })();
 </script>
 </body>
